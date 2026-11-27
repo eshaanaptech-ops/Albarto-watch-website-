@@ -2,20 +2,26 @@
 
 | No. | Test | Expected result |
 |---|---|---|
-| 1 | Open index.html | Home page loads without a build step |
-| 2 | Use the navigation links | Page scrolls to the selected section |
-| 3 | Use hero carousel arrows/indicators | Slides change smoothly |
-| 4 | Select a product category | Main catalogue shows matching products |
-| 5 | Change sort order | Products reorder by selected rule |
-| 6 | Search for a brand or model | Matching products remain visible |
-| 7 | Click a product quick-view icon | Product details modal opens |
-| 8 | Add a product to cart | Cart count and subtotal update |
-| 9 | Increase/decrease cart quantity | Quantity and subtotal update |
-| 10 | Add/remove wishlist item | Wishlist count and list update |
-| 11 | Refresh the page | Cart and wishlist remain in localStorage |
-| 12 | Submit an empty contact form | Browser required-field validation appears |
-| 13 | Submit a valid contact form | Demo confirmation appears; no email is sent |
-| 14 | Resize to mobile width | Navigation collapses and product cards reflow |
-| 15 | Wait for ticker | Date and time update |
+| 1 | Open index.html | Preloader counts to 100, curtain lifts, hero title and live watch animate in |
+| 2 | Check the hero watch | Hands show the current local time; date window shows today's date |
+| 3 | Move the mouse over the hero (desktop) | Watch tilts in 3D and the glass reflection moves |
+| 4 | Use the navigation / menu links | Page smooth-scrolls to the selected section; active link is highlighted |
+| 5 | Scroll through Collections (desktop) | Section pins and panels move horizontally; on phones it is a swipe slider |
+| 6 | Click a collection panel (Luxury / Classic / Sport) | Shop opens filtered to that collection |
+| 7 | Select a shop category | Shop shows matching items and the result count updates |
+| 8 | Change sort order | Items reorder by the selected rule |
+| 9 | Open search, type "Omega" and press Search | Shop shows only Omega items with a "Clear" option |
+| 10 | Click a product card | Product modal opens with specifications and approximate PKR price |
+| 11 | Add a product to cart | Cart icon bumps, count updates, toast appears |
+| 12 | Open cart, use + / − / × | Quantity and subtotal update; item is removed at zero |
+| 13 | Save / remove a wishlist item | Heart fills, wishlist count and drawer update |
+| 14 | Refresh the page | Cart and wishlist remain (localStorage) |
+| 15 | Choose a Price guide tab | Table shows only that collection with count, lowest and highest price |
+| 16 | Submit an empty contact form | Each invalid field shows its own error message |
+| 17 | Submit a valid contact form | Demo confirmation appears; no email is sent |
+| 18 | Click a gallery photo | Photo opens in a lightbox; click or Esc closes it |
+| 19 | Resize to mobile width | Fullscreen menu, two-column cards, price table fits the screen |
+| 20 | Check the bottom ticker | Date and time update every second; visitor count shown |
+| 21 | Turn on "reduce motion" in the OS | Site shows all content without animations |
 
 Note: Internet access is required for CDN libraries, Google Fonts and remote image assets.
