@@ -4,8 +4,8 @@
 flowchart TD
  A[Open index.html] --> B[Load Bootstrap, jQuery, GSAP, Lenis and catalogue]
  B --> C[Render featured piece, shop, smart, vintage, clocks and price guide]
- C --> P[Preloader counts to 100 and lifts]
- P --> H[Hero intro: title rises, watch hands sweep to real time]
+ C --> P[Logo reveal: crown draws, ALBERTO shines, screen splits open]
+ P --> H[Hero intro: title rises, stand lifts, watch drops in, stats count up]
  H --> D{User action}
  D -->|Search / Filter / Sort| E[Update shop grid and result count]
  D -->|Collection panel| E

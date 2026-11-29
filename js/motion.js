@@ -15,50 +15,55 @@ $(function () {
   else document.documentElement.classList.add("no-gsap");
 
   /* =====================================================
-     1. HERO — giant roman-numeral clock (live time) + slider
+     1. HERO — watch slider on the marble stand
+     (entrance animation is CSS, see style.css "HERO — showroom")
      ===================================================== */
-  const NS = "http://www.w3.org/2000/svg";
-  const bigTicks = q("#bigTicks");
-  if (bigTicks) for (let i = 0; i < 60; i++) {
-    const l = document.createElementNS(NS, "line"), quarter = i % 5 === 0;
-    l.setAttribute("x1", 500); l.setAttribute("x2", 500);
-    l.setAttribute("y1", 52); l.setAttribute("y2", quarter ? 86 : 70);
-    l.setAttribute("class", "big-tick" + (quarter ? " q" : ""));
-    l.setAttribute("transform", `rotate(${i * 6} 500 500)`);
-    bigTicks.appendChild(l);
+  const hWatches = qa(".h6-watch"), hCap = q("#h6Caption"), hNum = q("#h6Num");
+  const CAPTIONS = ["Rolex Datejust · White Dial", "Rolex Submariner · Two-Tone", "Rolex Submariner · Black Dial", "Rolex Datejust · Diamond Dial", "IWC Open Heart · Cream Dial"];
+  let hIdx = 0, hTimer = null;
+  function showWatch(i) {
+    const prev = hIdx;
+    hIdx = (i + hWatches.length) % hWatches.length;
+    if (hIdx !== prev) {
+      hWatches.forEach(w => w.classList.remove("intro", "out"));
+      hWatches[prev].classList.add("out");
+      setTimeout(() => hWatches[prev].classList.remove("out"), 1300);
+    }
+    hWatches.forEach((w, k) => w.classList.toggle("active", k === hIdx));
+    if (hCap) { hCap.style.opacity = 0; setTimeout(() => { hCap.textContent = CAPTIONS[hIdx]; hCap.style.opacity = 1; }, 350); }
+    if (hNum) hNum.textContent = String(hIdx + 1).padStart(2, "0") + " / " + String(hWatches.length).padStart(2, "0");
+    startAuto();
   }
-  const bH = q("#bigHour"), bM = q("#bigMin"), bS = q("#bigSec");
-  const handSet = { p: G ? 0 : 1 }; // 0 → 1 during the intro: hands sweep to the real time
-  if (bH) (function drawClock() {
-    const d = new Date();
-    const s = d.getSeconds() + d.getMilliseconds() / 1000, mi = d.getMinutes() + s / 60, h = (d.getHours() % 12) + mi / 60, p = handSet.p;
-    bS.setAttribute("transform", `rotate(${s * 6 * p} 500 500)`);
-    bM.setAttribute("transform", `rotate(${mi * 6 * p} 500 500)`);
-    bH.setAttribute("transform", `rotate(${h * 30 * p} 500 500)`);
-    requestAnimationFrame(drawClock);
-  })();
-
-  // slider: 3 slides, auto-advance, click 01 / 02 / 03
-  const hTexts = qa(".hv2-text"), hPhotos = qa(".hv2-photo"), hDots = qa("#heroDots button");
-  const SLIDE_MS = 6500;
-  let slide = 0, elapsed = 0, lastT = performance.now();
-  function goSlide(i) {
-    slide = (i + hTexts.length) % hTexts.length;
-    [hTexts, hPhotos, hDots].forEach(list => list.forEach((el, k) => el.classList.toggle("active", k === slide)));
-    hTexts.forEach((t, k) => t.setAttribute("aria-hidden", k !== slide));
-    hDots.forEach((d, k) => { if (k !== slide) d.querySelector("i").style.transform = "scaleX(0)"; });
-    elapsed = 0;
+  function startAuto() {
+    clearInterval(hTimer);
+    if (!reduce) hTimer = setInterval(() => showWatch(hIdx + 1), 6000);
   }
-  hDots.forEach((d, i) => d.addEventListener("click", () => goSlide(i)));
-  if (hTexts.length) (function slideTick() {
-    const now = performance.now(), paused = body.classList.contains('is-loading') || document.hidden || window.scrollY > window.innerHeight * 0.8;
-    if (!paused) elapsed += now - lastT;
-    lastT = now;
-    const p = Math.min(1, elapsed / SLIDE_MS);
-    hDots[slide].querySelector('i').style.transform = 'scaleX(' + p + ')';
-    if (p >= 1 && !reduce) goSlide(slide + 1);
-    requestAnimationFrame(slideTick);
-  })();
+  if (hWatches.length) {
+    q("#h6Prev").addEventListener("click", () => showWatch(hIdx - 1));
+    q("#h6Next").addEventListener("click", () => showWatch(hIdx + 1));
+  }
+  // the watch tilts gently towards the mouse
+  const hStage = q("#h6Stage"), hTilt = q(".h6-watches");
+  if (hStage && fine && !reduce) {
+    q(".hero").addEventListener("mousemove", e => {
+      const r = hStage.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      hTilt.style.setProperty("--rx", (x * 14).toFixed(2) + "deg");
+      hTilt.style.setProperty("--ry", (-y * 10).toFixed(2) + "deg");
+    });
+    q(".hero").addEventListener("mouseleave", () => { hTilt.style.setProperty("--rx", "0deg"); hTilt.style.setProperty("--ry", "0deg"); });
+  }
+  // stats count up once the hero is shown
+  function countStats() {
+    qa(".h6-stats b[data-to]").forEach(el => {
+      const to = +el.dataset.to, suf = el.dataset.suffix || "", t0 = performance.now(), dur = 1600;
+      (function step(now) {
+        const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        el.textContent = Math.round(to * e) + suf;
+        if (k < 1) requestAnimationFrame(step);
+      })(t0);
+    });
+  }
 
   /* =====================================================
      2. SMOOTH SCROLL
@@ -120,6 +125,9 @@ $(function () {
   /* ---------- Fallback: no GSAP / reduced motion ---------- */
   if (!G) {
     body.classList.remove("is-loading");
+    q("#loader").classList.add("ld-done");
+    qa(".h6-stats b[data-to]").forEach(el => el.textContent = el.dataset.to + (el.dataset.suffix || ""));
+    startAuto();
     qa(".counter").forEach(c => c.textContent = c.dataset.count || c.textContent);
     $(document).on("catalog:rendered", () => {});
     return;
@@ -161,55 +169,27 @@ $(function () {
      ===================================================== */
   const chars = qa("[data-chars]").flatMap(el => [...splitChars(el)]);
   gsap.set(chars, { yPercent: 115 });
-  gsap.set(".hv2-clock svg", { scale: 0.7, rotation: -60, autoAlpha: 0 });
-  gsap.set(".hv2-photos", { autoAlpha: 0, xPercent: 6 });
-  const HERO_UI = [".header", ".hv2-scroll", ".hv2-dots"];
+  const HERO_UI = [".header"];
   gsap.set(HERO_UI, { autoAlpha: 0, y: 24 });
 
-  const count = { v: 0 }, num = q("#loaderNum");
+  // logo reveal plays in CSS (~2.4 s); open once the page has loaded too
   const loaded = new Promise(res => { if (document.readyState === "complete") res(); else window.addEventListener("load", res); });
-  const minTime = new Promise(res => setTimeout(res, 1900));
-  const counting = gsap.to(count, { v: 92, duration: 1.9, ease: "power2.inOut", onUpdate: () => num.textContent = String(Math.round(count.v)).padStart(3, "0") });
-  gsap.to("#loaderBar", { scaleX: 0.92, duration: 1.9, ease: "power2.inOut" });
-
-  Promise.race([Promise.all([loaded, minTime]), new Promise(r => setTimeout(r, 5000))]).then(() => {
-    counting.kill();
-    const tl = gsap.timeline();
-    tl.to(count, { v: 100, duration: 0.4, ease: "power2.out", onUpdate: () => num.textContent = String(Math.round(count.v)).padStart(3, "0") })
-      .to("#loaderBar", { scaleX: 1, duration: 0.4 }, "<")
-      .to(".loader-inner", { autoAlpha: 0, y: -30, duration: 0.6, ease: "power2.in" }, "+=0.1")
-      .to("#loader", { yPercent: -100, duration: 1.2, ease: "expo.inOut" }, "-=0.15")
-      .add(heroIntro, "-=0.75")
-      .add(() => { body.classList.remove("is-loading"); ScrollTrigger.refresh(); }, "-=0.2");
+  const minTime = new Promise(res => setTimeout(res, 2600));
+  Promise.race([Promise.all([loaded, minTime]), new Promise(r => setTimeout(r, 6000))]).then(() => {
+    const L = q("#loader");
+    L.classList.add("ld-open");
+    setTimeout(() => { body.classList.remove("is-loading"); heroIntro(); ScrollTrigger.refresh(); }, 450);
+    setTimeout(() => L.classList.add("ld-done"), 1300);
   });
 
   function heroIntro() {
-    const tl = gsap.timeline({ onComplete: heroScroll });
-    tl.to(chars, { yPercent: 0, duration: 1.5, ease: "expo.out", stagger: 0.035 })
-      .to(".hv2-clock svg", { scale: 1, rotation: 0, autoAlpha: 0.62, duration: 2.4, ease: "expo.out" }, 0)
-      .to(".hv2-photos", { autoAlpha: 1, xPercent: 0, duration: 1.8, ease: "expo.out" }, 0.1)
-      .to(handSet, { p: 1, duration: 2.6, ease: "expo.inOut" }, 0.2)
-      .to(HERO_UI, { autoAlpha: 1, y: 0, duration: 1.2, ease: "expo.out", stagger: 0.08 }, 0.5);
-  }
-
-  // hero scroll choreography (created after the intro so start values are final)
-  function heroScroll() {
-    gsap.timeline({ scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 0.6 } })
-      .to(".hv2-texts", { yPercent: -30, autoAlpha: 0, ease: "none" }, 0)
-      .to(".hv2-photos", { yPercent: 14, ease: "none" }, 0)
-      .to(".hv2-clock svg", { rotation: 45, scale: 1.15, ease: "none" }, 0)
-      .to([".hv2-scroll", ".hv2-dots"], { autoAlpha: 0, ease: "none" }, 0);
-  }
-
-  // mouse parallax: clock and photo drift in opposite directions
-  if (fine) {
-    const cx = gsap.quickTo(".hv2-clock svg", "x", { duration: 1.4, ease: "power3.out" });
-    const cy = gsap.quickTo(".hv2-clock svg", "y", { duration: 1.4, ease: "power3.out" });
-    const px = gsap.quickTo(".hv2-photos", "x", { duration: 1.4, ease: "power3.out" });
-    q(".hero").addEventListener("mousemove", e => {
-      const x = e.clientX / window.innerWidth - 0.5, y = e.clientY / window.innerHeight - 0.5;
-      cx(-x * 40); cy(-y * 30); px(x * 24);
-    });
+    // the hero text and photos animate in with CSS once is-loading is removed
+    gsap.timeline()
+      .to(chars, { yPercent: 0, duration: 1.5, ease: "expo.out", stagger: 0.035 })
+      .to(HERO_UI, { autoAlpha: 1, y: 0, duration: 1.2, ease: "expo.out", stagger: 0.08 }, 0.6);
+    setTimeout(countStats, 700);
+    setTimeout(startAuto, 1500);
+    setTimeout(() => qa(".h6-watch.intro").forEach(w => w.classList.remove("intro")), 2300);
   }
 
   /* =====================================================
@@ -276,16 +256,22 @@ $(function () {
      11. CURSOR, MAGNETIC BUTTONS, SERVICE IMAGE
      ===================================================== */
   if (fine) {
-    const cur = q("#cursor"), label = q("#cursorLabel");
-    const cx = gsap.quickTo(cur, "x", { duration: 0.35, ease: "power3.out" });
-    const cy = gsap.quickTo(cur, "y", { duration: 0.35, ease: "power3.out" });
-    window.addEventListener("mousemove", e => { cx(e.clientX); cy(e.clientY); body.classList.add("has-cursor"); });
+    // gold ring trails the pointer; the small dot sits exactly on it
+    const cur = q("#cursor"), label = q("#cursorLabel"), dot = q("#cursorDot");
+    const cx = gsap.quickTo(cur, "x", { duration: 0.45, ease: "power3.out" });
+    const cy = gsap.quickTo(cur, "y", { duration: 0.45, ease: "power3.out" });
+    const dx = gsap.quickTo(dot, "x", { duration: 0.08, ease: "power2.out" });
+    const dy = gsap.quickTo(dot, "y", { duration: 0.08, ease: "power2.out" });
+    window.addEventListener("mousemove", e => { cx(e.clientX); cy(e.clientY); dx(e.clientX); dy(e.clientY); body.classList.add("has-cursor"); });
     document.addEventListener("mouseleave", () => body.classList.remove("has-cursor"));
+    window.addEventListener("mousedown", () => cur.classList.add("is-down"));
+    window.addEventListener("mouseup", () => cur.classList.remove("is-down"));
     document.addEventListener("mouseover", e => {
       const lab = e.target.closest("[data-cursor]");
       const link = e.target.closest("a, button, select, input, textarea, tr[data-id]");
       cur.classList.toggle("is-label", !!lab && !e.target.closest("button"));
       cur.classList.toggle("is-link", !lab && !!link);
+      dot.classList.toggle("is-hidden", !!lab || !!link);
       label.textContent = lab ? lab.dataset.cursor : "";
     });
 

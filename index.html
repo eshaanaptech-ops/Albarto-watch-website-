@@ -14,17 +14,25 @@
 </head>
 <body class="is-loading">
 
-<!-- ============ PRELOADER ============ -->
+<!-- ============ PRELOADER — logo reveal ============ -->
 <div class="loader" id="loader" aria-hidden="true">
-  <div class="loader-inner">
-    <div class="loader-top"><span>ALBERTO</span><span>CLOCKS &amp; WATCHES</span></div>
-    <div class="loader-count"><span id="loaderNum">000</span></div>
-    <div class="loader-bar"><span id="loaderBar"></span></div>
-    <div class="loader-bottom"><span>KARACHI · PAKISTAN</span><span>THE ART OF TIME</span></div>
+  <div class="ld-half ld-top"></div>
+  <div class="ld-half ld-bot"></div>
+  <div class="ld-center">
+    <svg class="ld-crown" viewBox="0 0 64 42">
+      <defs><linearGradient id="ldG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e2b3"/><stop offset=".55" stop-color="#c9a15e"/><stop offset="1" stop-color="#8a6630"/></linearGradient></defs>
+      <path class="ld-stroke" pathLength="1" d="M6 32 L3 10 L18 21 L32 4 L46 21 L61 10 L58 32 Z"/>
+      <rect class="ld-stroke" pathLength="1" x="6" y="35" width="52" height="4" rx="1"/>
+      <circle class="ld-dot" cx="3" cy="9" r="3"/><circle class="ld-dot" cx="32" cy="4" r="3.4"/><circle class="ld-dot" cx="61" cy="9" r="3"/>
+    </svg>
+    <div class="ld-word"><span style="--i:0">A</span><span style="--i:1">L</span><span style="--i:2">B</span><span style="--i:3">E</span><span style="--i:4">R</span><span style="--i:5">T</span><span style="--i:6">O</span></div>
+    <div class="ld-line"><i></i></div>
+    <p class="ld-sub">Clocks &amp; Watches <i>·</i> Karachi</p>
   </div>
 </div>
 
 <div class="cursor" id="cursor" aria-hidden="true"><span id="cursorLabel"></span></div>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
 
 <!-- ============ HEADER ============ -->
 <header class="header header-v2" id="header">
@@ -76,77 +84,53 @@
 </div>
 
 <main>
-<!-- ============ HERO ============ -->
-<section id="home" class="hero hero-v2" data-theme="dark">
-  <div class="hv2-bg"></div>
-  <div class="hero-noise"></div>
-
-  <!-- Giant roman-numeral clock (live time) -->
-  <div class="hv2-clock" aria-hidden="true">
-    <svg viewBox="0 0 1000 1000">
-      <defs>
-        <radialGradient id="faceG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#16362a"/><stop offset=".7" stop-color="#0b1d16"/><stop offset="1" stop-color="#050b08"/></radialGradient>
-        <linearGradient id="numG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dcaa"/><stop offset="1" stop-color="#9c7535"/></linearGradient>
-      </defs>
-      <circle cx="500" cy="500" r="492" fill="url(#faceG)"/>
-      <circle cx="500" cy="500" r="490" fill="none" stroke="url(#numG)" stroke-width="3" opacity=".55"/>
-      <circle cx="500" cy="500" r="440" fill="none" stroke="#c9a15e" stroke-width="1" opacity=".3"/>
-      <g id="bigTicks"></g>
-      <text x="500.0" y="140.0" transform="rotate(0 500.0 140.0)" class="big-num">XII</text>
-      <text x="680.0" y="188.2" transform="rotate(30 680.0 188.2)" class="big-num">I</text>
-      <text x="811.8" y="320.0" transform="rotate(60 811.8 320.0)" class="big-num">II</text>
-      <text x="860.0" y="500.0" transform="rotate(90 860.0 500.0)" class="big-num">III</text>
-      <text x="811.8" y="680.0" transform="rotate(120 811.8 680.0)" class="big-num">IV</text>
-      <text x="680.0" y="811.8" transform="rotate(150 680.0 811.8)" class="big-num">V</text>
-      <text x="500.0" y="860.0" transform="rotate(180 500.0 860.0)" class="big-num">VI</text>
-      <text x="320.0" y="811.8" transform="rotate(210 320.0 811.8)" class="big-num">VII</text>
-      <text x="188.2" y="680.0" transform="rotate(240 188.2 680.0)" class="big-num">VIII</text>
-      <text x="140.0" y="500.0" transform="rotate(270 140.0 500.0)" class="big-num">IX</text>
-      <text x="188.2" y="320.0" transform="rotate(300 188.2 320.0)" class="big-num">X</text>
-      <text x="320.0" y="188.2" transform="rotate(330 320.0 188.2)" class="big-num">XI</text>
-      <g id="bigHour"><rect x="491" y="250" width="18" height="270" rx="9" fill="url(#numG)"/></g>
-      <g id="bigMin"><rect x="494" y="130" width="12" height="390" rx="6" fill="url(#numG)"/></g>
-      <g id="bigSec"><rect x="498.5" y="110" width="3" height="440" fill="#d8bd86"/></g>
-      <circle cx="500" cy="500" r="16" fill="url(#numG)"/>
-    </svg>
+<!-- ============ HERO — showroom (big watch on a marble stand, right side) ============ -->
+<section id="home" class="hero hero6" data-theme="light">
+  <div class="h6-topbar">
+    <span><i class="fa-regular fa-clock"></i> Karachi · Mon – Sat, 11:00 – 21:00</span>
+    <span class="h6-mid">Premium Watches <i>✦</i> Timeless Elegance</span>
+    <span class="h6-right"><a href="#contact"><i class="fa-regular fa-envelope"></i> Support</a><a href="#prices"><i class="fa-solid fa-tag"></i> Price guide</a></span>
   </div>
 
-  <!-- Slide photos -->
-  <div class="hv2-photos">
-    <div class="hv2-photo active"><img src="https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?auto=format&fit=crop&w=1600&q=85" alt="Man in a black suit and sunglasses wearing a watch" style="object-position:center 30%"></div>
-    <div class="hv2-photo"><img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=1600&q=85" alt="Man in a dark suit with arms crossed wearing a watch" style="object-position:center 35%" loading="lazy"></div>
-    <div class="hv2-photo"><img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1600&q=85" alt="Man buttoning his suit jacket wearing a watch" style="object-position:center 20%" loading="lazy"></div>
-  </div>
-  <div class="hv2-shade"></div>
+  <div class="h6-wrap">
+    <div class="h6-copy">
+      <p class="h6-kicker h6-in" style="--d:.1s"><span></span>Luxury in Every <b>Tick</b></p>
+      <h1 class="h6-title">
+        <span class="h6-mask"><span class="h6-rise" style="--d:.15s">Alberto</span></span>
+        <span class="h6-mask"><span class="h6-rise" style="--d:.27s">Watches</span></span>
+      </h1>
+      <p class="h6-sub h6-in" style="--d:.45s">More than a watch… it's a <em>statement.</em></p>
+      <div class="h6-ctas h6-in" style="--d:.55s">
+        <a href="#shop" class="h6-btn">Explore Collection <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="#prices" class="h6-play"><span><i class="fa-solid fa-play"></i></span>View Prices</a>
+      </div>
+      <ul class="h6-stats h6-in" style="--d:.65s">
+        <li><b data-to="37">0</b><span>Curated<br>pieces</span></li>
+        <li><b data-to="6">0</b><span>Watch<br>collections</span></li>
+        <li><b data-to="10" data-suffix="+">0</b><span>Trusted<br>brands</span></li>
+      </ul>
+    </div>
 
-  <!-- Slide text -->
-  <div class="hv2-texts">
-    <div class="hv2-text active">
-      <p class="hv2-kicker anim" style="--d:.1s"><span></span>Luxury Watches</p>
-      <h1 class="hv2-title"><span class="anim" style="--d:.25s">Time is your</span><span class="gold anim" style="--d:.4s">Signature.</span></h1>
-      <p class="hv2-sub anim" style="--d:.55s">Designed for those who define their own time.</p>
-      <a href="#shop" class="btn-glow anim" style="--d:.7s">Explore Collection <i class="fa-solid fa-arrow-right"></i></a>
-    </div>
-    <div class="hv2-text" aria-hidden="true">
-      <p class="hv2-kicker anim" style="--d:.1s"><span></span>The Alberto Collection</p>
-      <h2 class="hv2-title"><span class="anim" style="--d:.25s">Timeless</span><span class="gold anim" style="--d:.4s">By design.</span></h2>
-      <p class="hv2-sub anim" style="--d:.55s">Rolex, Omega, Longines and our own Alberto Signature pieces — chosen one by one in Karachi.</p>
-      <a href="#shop" class="btn-glow anim" style="--d:.7s">Explore Collection <i class="fa-solid fa-arrow-right"></i></a>
-    </div>
-    <div class="hv2-text" aria-hidden="true">
-      <p class="hv2-kicker anim" style="--d:.1s"><span></span>Crafted for every moment</p>
-      <h2 class="hv2-title"><span class="anim" style="--d:.25s">Make every</span><span class="gold anim" style="--d:.4s">Second count.</span></h2>
-      <p class="hv2-sub anim" style="--d:.55s">From the boardroom to the wedding hall — find the piece that completes the look.</p>
-      <a href="#shop" class="btn-glow anim" style="--d:.7s">Explore Collection <i class="fa-solid fa-arrow-right"></i></a>
+    <div class="h6-stage" id="h6Stage">
+      <div class="h6-ring" aria-hidden="true"><i></i></div>
+      <div class="h6-ring2" aria-hidden="true"></div>
+      <div class="h6-watches">
+        <figure class="h6-watch active intro"><img src="https://images.unsplash.com/photo-1620625515032-6ed0c1790c75?auto=format&fit=crop&w=1000&h=1000&q=85" alt="Rolex Datejust with a white dial" style="object-position:50% 45%"></figure>
+        <figure class="h6-watch"><img src="https://images.unsplash.com/photo-1639006570490-79c0c53f1080?auto=format&fit=crop&w=1000&h=1000&q=85" alt="Two-tone Rolex Submariner" style="object-position:50% 50%" loading="lazy"></figure>
+        <figure class="h6-watch"><img src="https://images.unsplash.com/photo-1594534475808-b18fc33b045e?auto=format&fit=crop&crop=focalpoint&fp-x=0.54&fp-y=0.56&fp-z=1.3&w=1000&h=1000&q=85" alt="Steel Rolex Submariner with a black dial" style="object-position:50% 50%" loading="lazy"></figure>
+        <figure class="h6-watch"><img src="https://images.unsplash.com/photo-1600003014755-ba31aa59c4b6?auto=format&fit=crop&w=1000&h=1000&q=85" alt="Rolex Datejust with a diamond-set dial" style="object-position:35% 50%" loading="lazy"></figure>
+        <figure class="h6-watch"><img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&crop=focalpoint&fp-x=0.48&fp-y=0.64&fp-z=1.5&w=1000&h=1000&q=85" alt="IWC watch with a cream dial and open-heart balance wheel" style="object-position:50% 50%" loading="lazy"></figure>
+      </div>
+      <div class="h6-stand" aria-hidden="true"><span class="h6-stand-top"><i class="h6-shadow"></i></span><span class="h6-stand-body"></span></div>
+      <div class="h6-nav">
+        <button class="h6-arrow" id="h6Prev" aria-label="Previous watch"><i class="fa-solid fa-chevron-left"></i></button>
+        <p class="h6-caption"><small id="h6Num">01 / 05</small><span id="h6Caption">Rolex Datejust · White Dial</span></p>
+        <button class="h6-arrow" id="h6Next" aria-label="Next watch"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
     </div>
   </div>
 
-  <a href="#collections" class="hv2-scroll"><span class="mouse"><i></i></span>Scroll Down</a>
-  <div class="hv2-dots" id="heroDots">
-    <button class="active" data-i="0" aria-label="Slide 1">01<span><i></i></span></button>
-    <button class="" data-i="1" aria-label="Slide 2">02<span><i></i></span></button>
-    <button class="" data-i="2" aria-label="Slide 3">03<span><i></i></span></button>
-  </div>
+  <a href="#collections" class="h6-scroll"><span class="mouse"><i></i></span>Scroll</a>
 </section>
 
 <!-- ============ BRAND MARQUEE ============ -->
@@ -222,12 +206,30 @@
 </section>
 
 <!-- ============ EDITORIAL ============ -->
-<section class="editorial" data-theme="dark">
-  <div class="ed-img"><img data-speed="0.85" src="https://images.unsplash.com/photo-1548171915-e79a380a2a4b?auto=format&fit=crop&w=2000&q=80" alt="Diver watch close-up"></div>
-  <div class="ed-copy">
-    <div class="label light"><span>( 04 )</span> Craft</div>
-    <h2 class="h-display" data-reveal>Precision you can<br><em>feel on the wrist.</em></h2>
-    <p>Automatic, quartz, solar or smart — we explain how every movement works, how to look after it and what it really costs. No pressure, no confusing jargon.</p>
+<section class="editorial ed3" data-theme="dark">
+  <div class="wrap">
+    <div class="ed3-head">
+      <div class="label light"><span>( 04 )</span> Craft</div>
+      <h2 class="h-display" data-reveal>Precision you can<br><em>feel on the wrist.</em></h2>
+      <p>Automatic, quartz, solar or smart — we explain how every movement works, how to look after it and what it really costs. No pressure, no confusing jargon.</p>
+    </div>
+    <div class="ed3-cards">
+      <article class="ed3-card">
+        <div class="ed3-img"><img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=800&h=1000&q=85" alt="Open-heart automatic watch" style="object-position:50% 50%"><span class="ed3-num">01</span></div>
+        <h3>Automatic</h3>
+        <p>No battery — the movement of your wrist keeps it running.</p>
+      </article>
+      <article class="ed3-card">
+        <div class="ed3-img"><img loading="lazy" src="https://images.unsplash.com/photo-1557531365-e8b22d93dbd0?auto=format&fit=crop&w=800&h=1000&q=85" alt="Classic chronograph on a desk" style="object-position:60% 50%"><span class="ed3-num">02</span></div>
+        <h3>Quartz &amp; Solar</h3>
+        <p>Accurate, light and almost no maintenance, year after year.</p>
+      </article>
+      <article class="ed3-card">
+        <div class="ed3-img"><img loading="lazy" src="https://images.unsplash.com/photo-1617043983671-adaadcaa2460?auto=format&fit=crop&w=800&h=1000&q=85" alt="White smart watch" style="object-position:50% 50%"><span class="ed3-num">03</span></div>
+        <h3>Smart</h3>
+        <p>Health, fitness and notifications — all in one glance.</p>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -249,7 +251,7 @@
 
 <!-- ============ CLOCKS ============ -->
 <section class="clocks" id="clocks" data-theme="dark">
-  <div class="clocks-banner"><img data-speed="0.8" src="https://images.unsplash.com/photo-1533749047139-189de3cf06d3?auto=format&fit=crop&w=2000&q=80" alt="A collection of antique clocks"><div class="cb-copy"><div class="label light"><span>( 07 )</span> Alberto Signature</div><h2 class="h-display" data-reveal>Clocks for<br><em>every room.</em></h2><p>Our own house label — wall clocks, alarm clocks and desk pieces designed for Pakistani homes and offices.</p></div></div>
+  <div class="clocks-banner cb-man"><img data-speed="0.8" src="https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?auto=format&fit=crop&w=2000&q=85" alt="Man in a black suit and sunglasses adjusting his watch"><div class="cb-copy"><div class="label light"><span>( 07 )</span> Alberto Signature</div><h2 class="h-display" data-reveal>Elegance on<br><em>every wrist.</em></h2><p>From the boardroom to the wedding hall — watches and clocks from our own house label, made to complete the look.</p><a href="#shop" class="cb-btn">Shop now <i class="fa-solid fa-arrow-right"></i></a></div></div>
   <div class="wrap"><div class="row g-4 g-lg-5" id="clocksGrid"></div></div>
 </section>
 
@@ -294,7 +296,7 @@
         <figure class="g-item"><img loading="lazy" src="https://images.unsplash.com/photo-1604242692760-2f7b0c26856d?auto=format&fit=crop&w=900&q=80" alt="Watch box"><figcaption>The collector's box</figcaption></figure>
       </div>
       <div class="gal-col" data-col-speed="60">
-        <figure class="g-item"><img loading="lazy" src="https://images.unsplash.com/photo-1509941943102-10c232535736?auto=format&fit=crop&w=900&q=80" alt="Chronograph on the wrist"><figcaption>On the wrist</figcaption></figure>
+        <figure class="g-item"><img loading="lazy" src="https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?auto=format&fit=crop&w=900&h=1100&q=85" alt="Steel chronograph resting on dark stones"><figcaption>Steel &amp; stone</figcaption></figure>
         <figure class="g-item"><img loading="lazy" src="https://images.unsplash.com/photo-1539874754764-5a96559165b0?auto=format&fit=crop&w=900&q=80" alt="Racing chronograph"><figcaption>Racing chronograph</figcaption></figure>
       </div>
       <div class="gal-col" data-col-speed="-30">

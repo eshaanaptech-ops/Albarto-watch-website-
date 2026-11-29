@@ -1,7 +1,7 @@
 # Alberto Clocks & Watches — Project Report
 
 ## Project objective
-Create a responsive, single-page watch catalogue website for the Alberto Clocks student eProject. The interface is based on the supplied reference recording and uses an ivory, ink-black and brass editorial style with a hand-built live watch in the hero, scroll-driven animation, clear catalogue sections and straightforward navigation.
+Create a responsive, single-page watch catalogue website for the Alberto Clocks student eProject. The interface is based on the supplied reference recording and uses an ivory, ink-black and brass editorial style with a showroom hero (watches on a marble stand), scroll-driven animation, clear catalogue sections and straightforward navigation.
 
 ## Technologies
 - HTML5 for semantic page structure
@@ -14,7 +14,7 @@ Create a responsive, single-page watch catalogue website for the Alberto Clocks 
 
 ## Main sections
 1. Preloader, header, search panel and fullscreen mobile menu
-2. Hero with a live CSS/SVG gold watch showing the real time
+2. Showroom hero: large ALBERTO WATCHES title, stats, and a 5-watch slider on a marble stand
 3. Brand marquee
 4. Collections — six pinned, horizontally scrolling panels
 5. Featured "piece of the month"
@@ -42,7 +42,7 @@ Create a responsive, single-page watch catalogue website for the Alberto Clocks 
 - Scroll-driven animations with automatic reduced-motion fallback
 
 ## Design rationale
-The reference recording uses a dark page, large photographic banners and simple catalogue sections. This version keeps that structure but presents it like a printed watch-house catalogue: alternating ivory and ink sections, one brass accent colour, large serif headings and real product photography. Animation is used to guide reading (word-by-word reveals, pinned collections, a live watch that shows the real time) rather than as decoration. Mobile layouts switch to a fullscreen menu, two-column product cards, a swipe slider for collections and a compact price table.
+The reference recording uses a dark page, large photographic banners and simple catalogue sections. This version keeps that structure but presents it like a printed watch-house catalogue: alternating ivory and ink sections, one brass accent colour, large serif headings and real product photography. Animation is used to guide reading (word-by-word reveals, pinned collections, a watch slider on a marble stand) rather than as decoration. Mobile layouts switch to a fullscreen menu, two-column product cards, a swipe slider for collections and a compact price table.
 
 ## Limitations and data integrity
 The provided project brief did not contain verified current product inventory, official prices or confirmed contact details. Product records and PKR prices are therefore illustrative sample data. Remote photographs are representative watch images, not guaranteed exact photographs of each listed model. The cart and form are front-end demonstrations only; there is no server, payment gateway or email delivery.

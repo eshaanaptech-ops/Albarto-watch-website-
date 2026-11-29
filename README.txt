@@ -21,15 +21,17 @@ HOW TO RUN
 
 DESIGN DIRECTION
 An editorial "watch house" look: ivory, ink-black and brass, with Cormorant Garamond for display type and
-Manrope for text. The home page is a 3-slide hero ("Time is your signature", "Timeless by design", "Make every second count"):
-gold Cinzel headings on deep black-green, a model wearing a watch on the right, and a giant roman-numeral
-clock (SVG) behind him whose hands show the real time. Crown logo, centred menu and a "Shop Now" button in the header.
+Manrope for text. The home page is a bright "showroom" hero: a black announcement bar, a large
+"ALBERTO WATCHES" title with "More than a watch… it's a statement", Explore / View Prices buttons and a stats row;
+a watch photograph standing on a CSS marble stand inside a thin gold ring (two watches, arrows and dots to switch,
+auto-plays every 5 s); and "Luxury in Every Tick" in gold italic on the right. The Alberto Signature banner
+shows a model in a black suit wearing a watch ("Elegance on every wrist").
 
 ANIMATIONS (js/motion.js)
-- Preloader: counter 000 → 100, then the curtain lifts.
-- Hero intro: the roman clock spins in and its hands sweep to the current time; slide text rises in.
-- Hero slides change every 6.5 s (click 01 / 02 / 03 to jump); clock and photo drift with the mouse.
-- Scrolling the hero lifts the text away while the clock rotates.
+- Preloader: the gold crown draws itself, the ALBERTO letters rise in with a gold shine, then the screen splits open.
+- Hero intro: the title slides up line by line, the marble stand rises, the watch drops onto it and the stats count up.
+- Hero: the watch floats and tilts towards the mouse, the stand has a light sweep, the gold ring turns; arrows switch
+  watches with a rotate-and-slide transition (auto every 6 s).
 - Brand marquee speeds up and reverses with scroll direction.
 - Collections section pins and scrolls horizontally (swipe slider on phones).
 - Headings reveal word by word; images reveal with a clip-path wipe; parallax photos.
