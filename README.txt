@@ -41,6 +41,10 @@ ANIMATIONS (js/motion.js)
 - All motion is switched off automatically for visitors who prefer reduced motion.
 
 FEATURES
+- Single-Page Application with a separate page (view) for every menu item: Home, Products, Technology,
+  Price List, Store Locator, Support, Gallery, About Us, Contact Us. Only one page is shown at a time;
+  switching fades the old page out and the new one in, the URL hash changes (index.html#contact) and the
+  browser Back / Forward buttons work. Everything is still one index.html file, as the brief requires.
 - 50 catalogue items in 6 collections: Luxury (11), Classic (12), Sport (7), Smart (8), Vintage (6), Clocks (6).
 - Brands from the brief: Rolex, Michael Kors, Citizen Eco-Drive and Bulova, plus Omega, TAG Heuer, Apple, Garmin and more.
 - Alberto Signature house label: wall clocks, alarm clocks, pocket watch, desk piece and a house automatic.

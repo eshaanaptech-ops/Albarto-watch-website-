@@ -14,7 +14,8 @@ flowchart TD
  D -->|Wishlist| W[Update wishlist and localStorage]
  D -->|Price guide tab| T[Filter price table and summary]
  D -->|Contact form| I[Validate each field and show demo message]
- D -->|Navigate / scroll| J[Smooth scroll and scroll-triggered animations]
+ D -->|Menu link| PG[Fade out current page, show chosen page, fade in, update URL and menu highlight]
+ D -->|Scroll| J[Smooth scroll and scroll-triggered animations]
  D -->|Store locator| L{Which action?}
  L -->|Pick a branch| M[Move map to that branch]
  L -->|Find nearest| N[Geolocation, distance to each branch, select nearest]

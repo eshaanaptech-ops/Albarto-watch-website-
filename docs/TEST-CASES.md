@@ -5,7 +5,7 @@
 | 1 | Open index.html | Gold crown draws itself, ALBERTO letters shine in, the screen splits open and the hero animates in |
 | 2 | Click the hero arrows (or wait 6 s) | The next of the 5 watches rotates in on the marble stand; the counter (01 / 05) and caption change |
 | 3 | Move the mouse over the hero (desktop) | The watch tilts towards the pointer; the gold ring cursor trails the dot and grows over links |
-| 4 | Use the navigation / menu links | Page smooth-scrolls to the selected section; active link is highlighted |
+| 4 | Use the navigation / menu links | The current page fades out and the chosen page fades in; only that page is shown; the menu item is highlighted; the URL ends in #page-name; the browser Back button returns to the previous page |
 | 5 | Scroll through Collections (desktop) | Section pins and panels move horizontally; on phones it is a swipe slider |
 | 6 | Click a collection panel (Luxury / Classic / Sport) | Shop opens filtered to that collection |
 | 7 | Select a shop category | Shop shows matching items and the result count updates |

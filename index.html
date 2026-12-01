@@ -85,9 +85,9 @@
   <div class="menu-foot"><button type="button" class="menu-wish" id="menuWish"><i class="fa-regular fa-heart"></i> Wishlist</button><span class="live-time">--:--</span></div>
 </div>
 
-<main>
+<main id="app">
 <!-- ============ HERO — showroom (big watch on a marble stand, right side) ============ -->
-<section id="home" class="hero hero6" data-theme="light">
+<section data-page="home" id="home" class="hero hero6" data-theme="light">
   <div class="h6-topbar">
     <span><i class="fa-regular fa-clock"></i> Karachi · Mon – Sat, 11:00 – 21:00</span>
     <span class="h6-mid">Premium Watches <i>✦</i> Timeless Elegance</span>
@@ -137,7 +137,7 @@
 </section>
 
 <!-- ============ BRAND MARQUEE ============ -->
-<div class="marquee" data-theme="light" aria-hidden="true">
+<div data-page="home" class="marquee" data-theme="light" aria-hidden="true">
   <div class="marquee-inner" id="marquee">
     <div class="mq-group"><span>Rolex</span><i>✦</i><span><em>Omega</em></span><i>✦</i><span>Hublot</span><i>✦</i><span><em>TAG Heuer</em></span><i>✦</i><span>Longines</span><i>✦</i><span><em>Tissot</em></span><i>✦</i><span>Seiko</span><i>✦</i><span><em>Citizen</em></span><i>✦</i><span>Apple</span><i>✦</i><span><em>Michael Kors</em></span><i>✦</i><span>Bulova</span><i>✦</i><span><em>Alberto Signature</em></span><i>✦</i></div>
     <div class="mq-group"><span>Rolex</span><i>✦</i><span><em>Omega</em></span><i>✦</i><span>Hublot</span><i>✦</i><span><em>TAG Heuer</em></span><i>✦</i><span>Longines</span><i>✦</i><span><em>Tissot</em></span><i>✦</i><span>Seiko</span><i>✦</i><span><em>Citizen</em></span><i>✦</i><span>Apple</span><i>✦</i><span><em>Michael Kors</em></span><i>✦</i><span>Bulova</span><i>✦</i><span><em>Alberto Signature</em></span><i>✦</i></div>
@@ -146,7 +146,7 @@
 
 
 <!-- ============ COLLECTIONS (horizontal) ============ -->
-<section class="hcol" id="collections" data-theme="dark">
+<section data-page="home" class="hcol" id="collections" data-theme="dark">
   <div class="hcol-pin">
     <div class="hcol-head">
       <div class="label light"><span>( 01 )</span> Collections</div>
@@ -165,7 +165,7 @@
 </section>
 
 <!-- ============ FEATURED ============ -->
-<section class="featured" id="featured" data-theme="light">
+<section data-page="home" class="featured" id="featured" data-theme="light">
   <div class="wrap featured-grid">
     <div class="feat-media img-reveal"><img id="featImg" src="" alt=""><span class="feat-badge">Piece of the month</span></div>
     <div class="feat-body">
@@ -181,7 +181,7 @@
 </section>
 
 <!-- ============ SHOP ============ -->
-<section class="shop" id="shop" data-theme="light">
+<section data-page="products" class="shop" id="shop" data-theme="light">
   <div class="wrap">
     <div class="sec-head">
       <div><div class="label"><span>( 03 )</span> The Shop</div><h2 class="h-display" data-reveal>Find <em>your</em> watch.</h2></div>
@@ -209,7 +209,7 @@
 </section>
 
 <!-- ============ EDITORIAL ============ -->
-<section class="editorial ed3" id="technology" data-theme="dark">
+<section data-page="technology" class="editorial ed3" id="technology" data-theme="dark">
   <div class="wrap">
     <div class="ed3-head">
       <div class="label light"><span>( 04 )</span> Technology</div>
@@ -245,7 +245,7 @@
 </section>
 
 <!-- ============ SMART ============ -->
-<section class="strip" id="smart" data-theme="light">
+<section data-page="products" class="strip" id="smart" data-theme="light">
   <div class="wrap">
     <div class="sec-head"><div><div class="label"><span>( 05 )</span> Connected</div><h2 class="h-display" data-reveal>Smart <em>watches</em></h2></div><p class="sec-sub">Health, fitness and notifications on your wrist — from fitness bands to the Apple Watch.</p></div>
     <div class="row g-4 g-lg-5" id="smartGrid"></div>
@@ -253,7 +253,7 @@
 </section>
 
 <!-- ============ VINTAGE ============ -->
-<section class="strip alt" id="vintage" data-theme="light">
+<section data-page="products" class="strip alt" id="vintage" data-theme="light">
   <div class="wrap">
     <div class="sec-head"><div><div class="label"><span>( 06 )</span> A nod to the past</div><h2 class="h-display" data-reveal>Vintage <em>edit</em></h2></div><p class="sec-sub">Curated vintage-style and pre-owned pieces. Each one is checked by our watchmaker before sale.</p></div>
     <div class="row g-4 g-lg-5" id="vintageGrid"></div>
@@ -261,13 +261,13 @@
 </section>
 
 <!-- ============ CLOCKS ============ -->
-<section class="clocks" id="clocks" data-theme="dark">
+<section data-page="products" class="clocks" id="clocks" data-theme="dark">
   <div class="clocks-banner cb-man"><img data-speed="0.8" src="https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?auto=format&fit=crop&w=2000&q=85" alt="Man in a black suit and sunglasses adjusting his watch"><div class="cb-copy"><div class="label light"><span>( 07 )</span> Alberto Signature</div><h2 class="h-display" data-reveal>Elegance on<br><em>every wrist.</em></h2><p>From the boardroom to the wedding hall — watches and clocks from our own house label, made to complete the look.</p><a href="#shop" class="cb-btn">Shop now <i class="fa-solid fa-arrow-right"></i></a></div></div>
   <div class="wrap"><div class="row g-4 g-lg-5" id="clocksGrid"></div></div>
 </section>
 
 <!-- ============ PRICE GUIDE ============ -->
-<section class="prices" id="prices" data-theme="light">
+<section data-page="prices" class="prices" id="prices" data-theme="light">
   <div class="wrap">
     <div class="sec-head"><div><div class="label"><span>( 08 )</span> Clear pricing</div><h2 class="h-display" data-reveal>Price <em>guide</em></h2></div><p class="sec-sub">Every piece in one table, in Pakistani rupees. Pick a collection to narrow the list.</p></div>
     <div class="price-tabs" id="priceTabs"></div>
@@ -282,23 +282,8 @@
   </div>
 </section>
 
-<!-- ============ SERVICES ============ -->
-<section class="services" id="services" data-theme="dark">
-  <div class="wrap">
-    <div class="sec-head"><div><div class="label light"><span>( 09 )</span> Workshop</div><h2 class="h-display" data-reveal>Care &amp; <em>services</em></h2></div><p class="sec-sub">Bring any watch or clock to our counter — we will tell you what it needs before any work begins.</p></div>
-    <ul class="svc-list" id="svcList">
-      <li data-img="https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=700&q=80"><span class="svc-n">01</span><h3>Battery replacement</h3><p>Quartz watches and clocks, done while you wait.</p><i class="fa-solid fa-arrow-right"></i></li>
-      <li data-img="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=700&q=80"><span class="svc-n">02</span><h3>Full servicing</h3><p>Clean, oil and regulate automatic &amp; manual movements.</p><i class="fa-solid fa-arrow-right"></i></li>
-      <li data-img="https://images.unsplash.com/photo-1508057198894-247b23fe5ade?auto=format&fit=crop&w=700&q=80"><span class="svc-n">03</span><h3>Straps &amp; bracelets</h3><p>Leather, NATO, rubber and steel — sized and fitted.</p><i class="fa-solid fa-arrow-right"></i></li>
-      <li data-img="https://images.unsplash.com/photo-1600003014755-ba31aa59c4b6?auto=format&fit=crop&w=700&q=80"><span class="svc-n">04</span><h3>Appraisal</h3><p>Condition and authenticity check for pre-owned watches.</p><i class="fa-solid fa-arrow-right"></i></li>
-      <li data-img="https://images.unsplash.com/photo-1415604934674-561df9abf539?auto=format&fit=crop&w=700&q=80"><span class="svc-n">05</span><h3>Clock repair</h3><p>Wall, table and alarm clocks brought back to life.</p><i class="fa-solid fa-arrow-right"></i></li>
-    </ul>
-  </div>
-  <div class="svc-float" id="svcFloat"><img src="" alt=""></div>
-</section>
-
 <!-- ============ SUPPORT ============ -->
-<section class="support" id="support" data-theme="light">
+<section data-page="support" class="support" id="support" data-theme="light">
   <div class="wrap">
     <div class="sec-head"><div><div class="label"><span>( 10 )</span> Customer care</div><h2 class="h-display" data-reveal>How can we <em>help?</em></h2></div><p class="sec-sub">Answers to the questions we hear most. Still stuck? Call, email or visit any store.</p></div>
     <div class="support-grid">
@@ -318,8 +303,23 @@
   </div>
 </section>
 
+<!-- ============ SERVICES ============ -->
+<section data-page="support" class="services" id="services" data-theme="dark">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="label light"><span>( 09 )</span> Workshop</div><h2 class="h-display" data-reveal>Care &amp; <em>services</em></h2></div><p class="sec-sub">Bring any watch or clock to our counter — we will tell you what it needs before any work begins.</p></div>
+    <ul class="svc-list" id="svcList">
+      <li data-img="https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=700&q=80"><span class="svc-n">01</span><h3>Battery replacement</h3><p>Quartz watches and clocks, done while you wait.</p><i class="fa-solid fa-arrow-right"></i></li>
+      <li data-img="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=700&q=80"><span class="svc-n">02</span><h3>Full servicing</h3><p>Clean, oil and regulate automatic &amp; manual movements.</p><i class="fa-solid fa-arrow-right"></i></li>
+      <li data-img="https://images.unsplash.com/photo-1508057198894-247b23fe5ade?auto=format&fit=crop&w=700&q=80"><span class="svc-n">03</span><h3>Straps &amp; bracelets</h3><p>Leather, NATO, rubber and steel — sized and fitted.</p><i class="fa-solid fa-arrow-right"></i></li>
+      <li data-img="https://images.unsplash.com/photo-1600003014755-ba31aa59c4b6?auto=format&fit=crop&w=700&q=80"><span class="svc-n">04</span><h3>Appraisal</h3><p>Condition and authenticity check for pre-owned watches.</p><i class="fa-solid fa-arrow-right"></i></li>
+      <li data-img="https://images.unsplash.com/photo-1415604934674-561df9abf539?auto=format&fit=crop&w=700&q=80"><span class="svc-n">05</span><h3>Clock repair</h3><p>Wall, table and alarm clocks brought back to life.</p><i class="fa-solid fa-arrow-right"></i></li>
+    </ul>
+  </div>
+  <div class="svc-float" id="svcFloat"><img src="" alt=""></div>
+</section>
+
 <!-- ============ GALLERY ============ -->
-<section class="gallery" id="gallery" data-theme="light">
+<section data-page="gallery" class="gallery" id="gallery" data-theme="light">
   <div class="wrap">
     <div class="sec-head"><div><div class="label"><span>( 11 )</span> A closer look</div><h2 class="h-display" data-reveal>The <em>gallery</em></h2></div><p class="sec-sub">Details, dials and everyday style. Click any photo to open it.</p></div>
     <div class="gal-cols">
@@ -340,7 +340,7 @@
 </section>
 
 <!-- ============ ABOUT ============ -->
-<section class="about" id="about" data-theme="light">
+<section data-page="about" class="about" id="about" data-theme="light">
   <div class="wrap about-grid">
     <div class="about-imgs">
       <div class="ai-1 img-reveal"><img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=1000&q=80" alt="Open heart dial"></div>
@@ -362,7 +362,7 @@
 </section>
 
 <!-- ============ STORE LOCATOR ============ -->
-<section class="stores" id="stores" data-theme="light">
+<section data-page="stores" class="stores" id="stores" data-theme="light">
   <div class="wrap">
     <div class="sec-head"><div><div class="label"><span>( 13 )</span> Store locator</div><h2 class="h-display" data-reveal>Find a <em>store.</em></h2></div><p class="sec-sub">Three showrooms with a watchmaker's bench in each. Pick a store to see it on the map, or let us find the nearest one to you.</p></div>
     <div class="stores-grid">
@@ -377,7 +377,7 @@
 </section>
 
 <!-- ============ CONTACT ============ -->
-<section class="contact" id="contact" data-theme="dark">
+<section data-page="contact" class="contact" id="contact" data-theme="dark">
   <div class="wrap">
     <div class="sec-head"><div><div class="label light"><span>( 14 )</span> Visit &amp; contact</div><h2 class="h-display" data-reveal>Let’s talk <em>time.</em></h2></div><p class="sec-sub">Ask about a watch, book a service or request an appraisal. We usually reply within one working day.</p></div>
     <div class="contact-grid">
@@ -422,7 +422,7 @@
       </div>
     </nav>
     <div class="f-word" aria-hidden="true">ALBERTO</div>
-    <div class="f-bottom"><span>© <span id="year"></span> Alberto Clocks &amp; Watches · Student eProject</span><a href="#home" class="back-top">Back to top ↑</a></div>
+    <div class="f-bottom"><span>© <span id="year"></span> Alberto Clocks &amp; Watches · Student eProject</span><a href="#top" class="back-top">Back to top ↑</a></div>
   </div>
 </footer>
 

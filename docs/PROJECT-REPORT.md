@@ -13,6 +13,20 @@ Create a responsive, single-page watch catalogue website for the Alberto Clocks 
 - jQuery 3.7 for DOM updates and event handling
 
 ## Main sections
+The site is a Single-Page Application split into 9 pages (views). Each section is tagged with `data-page`; a small router in `js/app.js` shows one page at a time with a fade-out / fade-in, updates the URL hash and the browser history, highlights the menu item and sets the browser tab title. Footer, site map and ticker appear on every page.
+
+| Page | Sections shown |
+|---|---|
+| Home | Hero, brand marquee, collections, piece of the month |
+| Products | Shop, smart watches, vintage, Alberto Signature clocks |
+| Technology | Movements, materials, water resistance |
+| Price List | Full price table |
+| Store Locator | Branches and map |
+| Support | Customer care / FAQ, services |
+| Gallery | Photo gallery |
+| About Us | Story, address, phone, email |
+| Contact Us | Contact form and details |
+
 1. Preloader, header (logo, menu, visitor counter top-right), search panel and fullscreen mobile menu
 2. Showroom hero: large ALBERTO WATCHES title, stats, and a 5-watch slider on a marble stand
 3. Brand marquee

@@ -23,12 +23,59 @@ $(function () {
 
   function toast(msg) { $("#toastText").html(msg); toastEl.show(); }
   function rendered() { $(document).trigger("catalog:rendered"); }
-  function goTo(target) {
+  /* ---------- SPA pages: one view per menu item ----------
+     Every section carries data-page="…". Only the current page is shown;
+     switching pages fades the old one out and the new one in, updates the
+     URL hash (so Back / Forward work) and highlights the menu item. */
+  const PAGE_TITLES = { home: "The Art of Time", products: "Products", technology: "Technology", prices: "Price List",
+    stores: "Store Locator", support: "Support", gallery: "Gallery", about: "About Us", contact: "Contact Us" };
+  let currentPage = null, pageBusy = false;
+  const pageOf = el => { const p = el && el.closest("[data-page]"); return p ? p.dataset.page : null; };
+  const firstOfPage = page => document.querySelector(`[data-page="${page}"]`);
+  function markNav(page) {
+    $(".nav-a, .menu-links a").each(function () {
+      const t = document.querySelector($(this).attr("href"));
+      $(this).toggleClass("active", !!t && pageOf(t) === page);
+    });
+  }
+  function showPage(page, target, instant) {
+    const swap = () => {
+      $("[data-page]").each(function () { $(this).toggleClass("page-off", this.dataset.page !== page); });
+      $("body").attr("data-current-page", page);
+      currentPage = page; markNav(page);
+      document.title = `${PAGE_TITLES[page] || "Alberto"} — Alberto Clocks & Watches`;
+      $(document).trigger("page:change", [page]);           // motion.js refreshes scroll animations
+      const jumpTo = target && target !== firstOfPage(page) ? target : null;
+      if (window.AlbertoJump) window.AlbertoJump(jumpTo); else window.scrollTo(0, jumpTo ? jumpTo.offsetTop - 70 : 0);
+    };
+    if (instant) { swap(); return; }
+    pageBusy = true;
+    $("#app").addClass("page-fade-out");
+    setTimeout(() => {
+      swap();
+      $("#app").removeClass("page-fade-out").addClass("page-fade-in");
+      setTimeout(() => { $("#app").removeClass("page-fade-in"); pageBusy = false; }, 500);
+    }, 320);
+  }
+  function goTo(target, fromHistory) {
     const el = typeof target === "string" ? document.querySelector(target) : target;
     if (!el) return;
+    const page = pageOf(el);
+    if (!fromHistory && el.id && location.hash !== "#" + el.id) history.pushState(null, "", "#" + el.id);
+    if (page && page !== currentPage) { if (!pageBusy) showPage(page, el); return; }
     if (window.AlbertoScroll) window.AlbertoScroll(el); else el.scrollIntoView({ behavior: "smooth" });
   }
   window.AlbertoGoTo = goTo;
+  window.addEventListener("popstate", () => goTo(document.querySelector(location.hash || "#home") || "#home", true));
+  // first load: open the page named in the URL (e.g. index.html#contact), otherwise Home
+  (function () {
+    let start = null; try { start = location.hash && document.querySelector(location.hash); } catch (e) {}
+    showPage(pageOf(start) || "home", start, true);
+  })();
+  $(document).on("click", ".back-top", function (e) {
+    e.preventDefault();
+    if (window.__lenis) window.__lenis.scrollTo(0, { duration: 1.4 }); else window.scrollTo({ top: 0, behavior: "smooth" });
+  });
 
   /* ---------- Product card ---------- */
   function card(w, i) {

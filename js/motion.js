@@ -81,6 +81,12 @@ $(function () {
     if (lenis) lenis.scrollTo(el, { offset, duration: 1.6, easing: t => 1 - Math.pow(1 - t, 4) });
     else window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + offset, behavior: reduce ? "auto" : "smooth" });
   };
+  // instant jump used when a new page is shown (top of page, or a section inside it)
+  window.AlbertoJump = el => {
+    const top = el ? Math.max(0, el.getBoundingClientRect().top + window.scrollY - 70) : 0;
+    if (lenis) { lenis.resize && lenis.resize(); lenis.scrollTo(top, { immediate: true, force: true }); }
+    window.scrollTo(0, top);
+  };
   const stopScroll = () => lenis && lenis.stop(), startScroll = () => lenis && lenis.start();
   ["show.bs.modal", "show.bs.offcanvas"].forEach(ev => document.addEventListener(ev, stopScroll));
   ["hidden.bs.modal", "hidden.bs.offcanvas"].forEach(ev => document.addEventListener(ev, startScroll));
@@ -92,7 +98,6 @@ $(function () {
      ===================================================== */
   const header = q("#header");
   const themed = qa("[data-theme]");
-  const navSections = qa(".nav-a").map(a => q(a.getAttribute("href"))).filter(Boolean);
   let lastY = 0;
   function onScroll() {
     const y = window.scrollY;
@@ -102,19 +107,11 @@ $(function () {
     const probe = 40;
     const under = themed.find(s => { const r = s.getBoundingClientRect(); return r.top <= probe && r.bottom > probe; });
     header.classList.toggle("on-light", !!under && under.dataset.theme === "light");
-    if (Date.now() < navLock) return; // keep the clicked item highlighted while the page scrolls to it
-    // the nav section whose top most recently passed 40% of the viewport (by position, not menu order)
-    const active = navSections.filter(s => s.getBoundingClientRect().top < window.innerHeight * 0.4)
-      .sort((a, b) => b.getBoundingClientRect().top - a.getBoundingClientRect().top)[0];
-    qa(".nav-a").forEach(a => a.classList.toggle("active", !!active && a.getAttribute("href") === "#" + active.id));
+    // the active menu item follows the current page (set in app.js), not the scroll position
   }
-  let navLock = 0;
-  qa(".nav-a").forEach(a => a.addEventListener("click", () => {
-    qa(".nav-a").forEach(x => x.classList.toggle("active", x === a));
-    navLock = Date.now() + 1600;
-  }));
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
+  $(document).on("page:change", () => { header.classList.remove("hide"); requestAnimationFrame(onScroll); });
 
   /* =====================================================
      4. LIGHTBOX & SERVICE IMAGE (no GSAP needed)
@@ -186,7 +183,7 @@ $(function () {
   Promise.race([Promise.all([loaded, minTime]), new Promise(r => setTimeout(r, 6000))]).then(() => {
     const L = q("#loader");
     L.classList.add("ld-open");
-    setTimeout(() => { body.classList.remove("is-loading"); heroIntro(); ScrollTrigger.refresh(); }, 450);
+    setTimeout(() => { body.classList.remove("is-loading"); heroIntro(); ScrollTrigger.refresh(); setTimeout(revealVisible, 300); }, 450);
     setTimeout(() => L.classList.add("ld-done"), 1300);
   });
 
@@ -310,5 +307,21 @@ $(function () {
   /* ---------- keep ScrollTrigger in sync when the catalogue re-renders ---------- */
   let refreshTimer;
   $(document).on("catalog:rendered", () => { clearTimeout(refreshTimer); refreshTimer = setTimeout(() => ScrollTrigger.refresh(), 250); });
+  // a new page was shown: recalculate every scroll trigger (pinned collections, reveals, parallax)
+  // safety net: any reveal whose element is already on screen but has not played yet is played now,
+  // so content on a freshly shown page is never left invisible
+  function revealVisible() {
+    ScrollTrigger.getAll().forEach(st => {
+      const a = st.animation, el = st.trigger;
+      if (!a || st.pin || st.vars.scrub || !el || el.closest(".page-off")) return;
+      const r = el.getBoundingClientRect();
+      if (r.height && r.top < window.innerHeight * 0.92 && a.progress() === 0) a.play();
+    });
+  }
+  $(document).on("page:change", () => {
+    ScrollTrigger.refresh(); if (lenis && lenis.resize) lenis.resize();
+    setTimeout(revealVisible, 120);
+  });
+
   window.addEventListener("load", () => ScrollTrigger.refresh());
 });

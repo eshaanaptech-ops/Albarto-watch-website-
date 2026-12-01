@@ -911,3 +911,19 @@ body{padding-bottom:38px}
 .h6-play:hover span{background:#0d0c0a;color:var(--brass-l);transform:rotate(-12deg)}
 .h6-play-arrow{font-size:13px;color:var(--brass-d);transition:transform .4s var(--ease)}
 .h6-play:hover .h6-play-arrow{transform:translateX(5px)}
+
+/* =========================================================
+   SPA PAGES — one view per menu item, with fade out / fade in
+   ========================================================= */
+.page-off,.pin-spacer:has(> .page-off){display:none!important}
+#app{transition:opacity .32s ease,transform .45s var(--ease)}
+#app.page-fade-out{opacity:0;transform:translateY(14px)}
+#app.page-fade-in{animation:pageIn .5s var(--ease) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+/* the black announcement bar only exists on Home, so the header sits at the very top elsewhere */
+body:not([data-current-page="home"]) .header:not(.scrolled){top:0}
+/* first section of every inner page clears the fixed header */
+body:not([data-current-page="home"]) #app>section:not(.page-off){scroll-margin-top:80px}
+.menu-links a.active{color:var(--brass-l)}
+.menu-links a.active small{color:var(--brass-l)}
+@media (prefers-reduced-motion:reduce){#app.page-fade-out,#app.page-fade-in{opacity:1;transform:none;animation:none}}
