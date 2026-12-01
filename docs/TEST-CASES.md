@@ -21,7 +21,17 @@
 | 17 | Submit a valid contact form | Demo confirmation appears; no email is sent |
 | 18 | Click a gallery photo | Photo opens in a lightbox; click or Esc closes it |
 | 19 | Resize to mobile width | Fullscreen menu, two-column cards, price table fits the screen |
-| 20 | Check the bottom ticker | Date and time update every second; visitor count shown |
+| 20 | Check the bottom ticker | Ticker stays fixed at the bottom while scrolling; date and time update every second; visitor count shown |
 | 21 | Turn on "reduce motion" in the OS | Site shows all content without animations |
+| 22 | Allow location when the browser asks | Ticker shows your coordinates, then your city name |
+| 23 | Block location | Ticker shows "Location permission denied — showing store: Karachi, Pakistan" |
+| 24 | Look at the header's top-right corner | Visitor badge shows the count; it rises by one in a new browser session |
+| 25 | Hover a menu item, then click it | Item turns gold on hover and stays gold (active) after the click |
+| 26 | Open and close the mobile menu / search | Panel fades in and fades out |
+| 27 | Open Store Locator and pick a branch | Map moves to that branch; the card is highlighted; Directions opens Google Maps |
+| 28 | Click "Find my nearest store" and allow location | Each card shows its distance and the nearest branch is selected |
+| 29 | Open Support and click an FAQ question | Answer expands; the previously open one closes |
+| 30 | Click "Site map" (top bar, mobile menu or footer) | Page scrolls to the site map listing every section |
+| 31 | Open About us | Address, phone and email are listed |
 
 Note: Internet access is required for CDN libraries, Google Fonts and remote image assets.

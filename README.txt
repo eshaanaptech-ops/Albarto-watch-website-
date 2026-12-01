@@ -41,7 +41,8 @@ ANIMATIONS (js/motion.js)
 - All motion is switched off automatically for visitors who prefer reduced motion.
 
 FEATURES
-- 37 catalogue items in 6 collections: Luxury, Classic, Sport, Smart, Vintage, Clocks.
+- 50 catalogue items in 6 collections: Luxury (11), Classic (12), Sport (7), Smart (8), Vintage (6), Clocks (6).
+- Brands from the brief: Rolex, Michael Kors, Citizen Eco-Drive and Bulova, plus Omega, TAG Heuer, Apple, Garmin and more.
 - Alberto Signature house label: wall clocks, alarm clocks, pocket watch, desk piece and a house automatic.
 - Featured "piece of the month" section.
 - Shop with category filters, sorting, result count and "view all".
@@ -49,24 +50,35 @@ FEATURES
 - Product detail modal with specifications and approximate price.
 - Cart: add, quantity +/−, remove, subtotal. Wishlist. Both saved in localStorage.
 - Price guide: full table in PKR with collection tabs, count, lowest and highest price.
-- Services, gallery with lightbox, about, contact form with validation, newsletter (demo).
+- Menu: Products, Technology, Price List, Store Locator, Support, Gallery, About Us, Contact Us
+  (gold on hover and after click; the mobile menu and search fade in and out).
+- Technology section: mechanical, quartz, solar and smart movements, materials and water resistance.
+- Support section: warranty, service booking, helpline and FAQ accordion.
+- Store locator: three branches, embedded map, directions, "find my nearest store" using geolocation.
+- Services, gallery with lightbox, about us (address, phone, email), contact form with validation, newsletter (demo).
+- Site map in the footer, linked from the header top bar, mobile menu and footer.
+- Visitor counter badge in the top-right corner of the header.
 - Fullscreen mobile menu; fully responsive for desktop, tablet and phone.
-- Bottom ticker with live date/time, optional location and a visitor counter.
+- Continuous scrolling ticker fixed to the bottom of the screen: live date, time, location
+  (HTML5 geolocation + city name) and visitor count.
 
 IMPORTANT PROJECT NOTES
 - Prices are APPROXIMATE Pakistan market estimates in PKR (November 2026) prepared for this student project.
   They are not official quotations or live stock. Imported watch prices change with the exchange rate.
 - "Alberto Signature" and "Vintage Edit" items are the store's own demo pieces from the project brief.
 - Product photos are representative Unsplash photographs, matched by type to each item, not exact SKU photos.
-- The displayed phone/email are placeholders and must be replaced with verified details before submission.
+- The displayed phone/email/addresses and the three branches are placeholders and must be replaced with
+  verified details before submission. Maps use Google Maps embeds (internet needed).
 - Cart and wishlist are browser demos. No real payment is collected.
 - The contact and newsletter forms do not send email or store data on a server.
-- Location permission is optional. If granted, coordinates are shown locally in the ticker only.
+- Location permission is optional. If granted, coordinates are shown in the ticker and sent to a free
+  reverse-geocoding service (api.bigdatacloud.net) only to look up the city name. Nothing is stored.
 
 PROJECT FILES
 index.html             Main website
 css/style.css          Theme, layout, responsive rules
-js/products.js         Product catalogue (37 items, prices in PKR)
+data/watches.json      DATA STORE: product catalogue (50 items, prices in PKR) loaded when served (Live Server)
+js/products.js         Same catalogue as a fallback for double-click (file://) and the JSON loader
 js/app.js              Shop logic: rendering, filters, search, price guide, modal, cart, wishlist, forms, ticker
 js/motion.js           Animations, smooth scroll, header behaviour, cursor, lightbox
 docs/PROJECT-REPORT.md Project overview and limitations

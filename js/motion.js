@@ -102,9 +102,17 @@ $(function () {
     const probe = 40;
     const under = themed.find(s => { const r = s.getBoundingClientRect(); return r.top <= probe && r.bottom > probe; });
     header.classList.toggle("on-light", !!under && under.dataset.theme === "light");
-    const active = navSections.filter(s => s.getBoundingClientRect().top < window.innerHeight * 0.4).pop();
+    if (Date.now() < navLock) return; // keep the clicked item highlighted while the page scrolls to it
+    // the nav section whose top most recently passed 40% of the viewport (by position, not menu order)
+    const active = navSections.filter(s => s.getBoundingClientRect().top < window.innerHeight * 0.4)
+      .sort((a, b) => b.getBoundingClientRect().top - a.getBoundingClientRect().top)[0];
     qa(".nav-a").forEach(a => a.classList.toggle("active", !!active && a.getAttribute("href") === "#" + active.id));
   }
+  let navLock = 0;
+  qa(".nav-a").forEach(a => a.addEventListener("click", () => {
+    qa(".nav-a").forEach(x => x.classList.toggle("active", x === a));
+    navLock = Date.now() + 1600;
+  }));
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 

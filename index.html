@@ -38,19 +38,21 @@
 <header class="header header-v2" id="header">
   <a href="#home" class="logo" aria-label="Alberto home"><svg class="logo-crown" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="crownG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e2b3"/><stop offset=".55" stop-color="#c9a15e"/><stop offset="1" stop-color="#8a6630"/></linearGradient></defs><path d="M6 32 L3 10 L18 21 L32 4 L46 21 L61 10 L58 32 Z" fill="url(#crownG)"/><rect x="6" y="34" width="52" height="4" rx="1" fill="url(#crownG)"/><circle cx="3" cy="9" r="3" fill="url(#crownG)"/><circle cx="32" cy="4" r="3.4" fill="url(#crownG)"/><circle cx="61" cy="9" r="3" fill="url(#crownG)"/><circle cx="32" cy="22" r="2.2" fill="#0d0c0a" opacity=".55"/></svg><span class="logo-word">ALBERTO</span><span class="logo-sub">CLOCKS &amp; WATCHES</span></a>
   <nav class="nav-left nav-center">
-    <a href="#home" class="nav-a active">Home</a>
-    <a href="#collections" class="nav-a">Collections</a>
-    <a href="#shop" class="nav-a">Shop</a>
-    <a href="#clocks" class="nav-a">Clocks</a>
-    <a href="#prices" class="nav-a">Prices</a>
-    <a href="#services" class="nav-a hide-md">Services</a>
-    <a href="#about" class="nav-a hide-md">About</a>
+    <a href="#home" class="nav-a active hide-md">Home</a>
+    <a href="#shop" class="nav-a">Products</a>
+    <a href="#technology" class="nav-a">Technology</a>
+    <a href="#prices" class="nav-a">Price List</a>
+    <a href="#stores" class="nav-a">Store Locator</a>
+    <a href="#support" class="nav-a">Support</a>
+    <a href="#gallery" class="nav-a hide-lg">Gallery</a>
+    <a href="#about" class="nav-a hide-lg">About Us</a>
+    <a href="#contact" class="nav-a hide-lg">Contact Us</a>
   </nav>
   <div class="nav-right">
     <button class="icon-btn" id="searchToggle" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
-    <button class="icon-btn" id="wishlistOpen" aria-label="Wishlist"><i class="fa-regular fa-heart"></i><sup id="wishCount">0</sup></button>
+    <button class="icon-btn hide-xs" id="wishlistOpen" aria-label="Wishlist"><i class="fa-regular fa-heart"></i><sup id="wishCount">0</sup></button>
     <button class="icon-btn" id="cartOpen" aria-label="Cart"><i class="fa-solid fa-cart-shopping"></i><sup id="cartCount">0</sup></button>
-    <a href="#shop" class="btn-pill hide-sm">Shop Now <i class="fa-solid fa-arrow-right"></i></a>
+    <div class="visit-badge" title="Visitor count" aria-label="Visitor count"><i class="fa-solid fa-users"></i><span><b class="visit-count">—</b><small>Visitors</small></span></div>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu"><span></span><span></span></button>
   </div>
 </header>
@@ -59,28 +61,28 @@
 <div class="search-panel" id="searchBar">
   <div class="search-inner">
     <i class="fa-solid fa-magnifying-glass"></i>
-    <input id="searchInput" type="search" placeholder="Search Rolex, Omega, Apple Watch, wall clock…" autocomplete="off">
+    <input id="searchInput" type="search" placeholder="Search Rolex, Michael Kors, Apple Watch, wall clock…" autocomplete="off">
     <button id="searchGo">Search</button>
     <button class="search-close" id="searchClose" aria-label="Close search">×</button>
   </div>
-  <div class="search-hints"><span>Popular:</span><button data-q="Rolex">Rolex</button><button data-q="Omega">Omega</button><button data-q="Apple">Apple Watch</button><button data-q="Clock">Clocks</button><button data-q="Alberto">Alberto Signature</button></div>
+  <div class="search-hints"><span>Popular:</span><button data-q="Rolex">Rolex</button><button data-q="Omega">Omega</button><button data-q="Michael Kors">Michael Kors</button><button data-q="Apple">Apple Watch</button><button data-q="Clock">Clocks</button><button data-q="Alberto">Alberto Signature</button></div>
 </div>
 
 <!-- Fullscreen menu -->
 <div class="menu-overlay" id="menuOverlay" aria-hidden="true">
   <div class="menu-links">
     <a href="#home"><small>01</small>Home</a>
-    <a href="#collections"><small>02</small>Collections</a>
-    <a href="#shop"><small>03</small>Shop</a>
-    <a href="#smart"><small>04</small>Smart</a>
-    <a href="#vintage"><small>05</small>Vintage</a>
-    <a href="#clocks"><small>06</small>Clocks</a>
-    <a href="#prices"><small>07</small>Price Guide</a>
-    <a href="#services"><small>08</small>Services</a>
-    <a href="#about"><small>09</small>About</a>
-    <a href="#contact"><small>10</small>Contact</a>
+    <a href="#shop"><small>02</small>Products</a>
+    <a href="#technology"><small>03</small>Technology</a>
+    <a href="#prices"><small>04</small>Price List</a>
+    <a href="#stores"><small>05</small>Store Locator</a>
+    <a href="#support"><small>06</small>Support</a>
+    <a href="#gallery"><small>07</small>Gallery</a>
+    <a href="#about"><small>08</small>About Us</a>
+    <a href="#contact"><small>09</small>Contact Us</a>
+    <a href="#sitemap"><small>10</small>Site Map</a>
   </div>
-  <div class="menu-foot"><span>KARACHI, PAKISTAN</span><span class="live-time">--:--</span></div>
+  <div class="menu-foot"><button type="button" class="menu-wish" id="menuWish"><i class="fa-regular fa-heart"></i> Wishlist</button><span class="live-time">--:--</span></div>
 </div>
 
 <main>
@@ -89,7 +91,7 @@
   <div class="h6-topbar">
     <span><i class="fa-regular fa-clock"></i> Karachi · Mon – Sat, 11:00 – 21:00</span>
     <span class="h6-mid">Premium Watches <i>✦</i> Timeless Elegance</span>
-    <span class="h6-right"><a href="#contact"><i class="fa-regular fa-envelope"></i> Support</a><a href="#prices"><i class="fa-solid fa-tag"></i> Price guide</a></span>
+    <span class="h6-right"><a href="#stores"><i class="fa-solid fa-location-dot"></i> Store locator</a><a href="#support"><i class="fa-regular fa-life-ring"></i> Support</a><a href="#sitemap"><i class="fa-solid fa-sitemap"></i> Site map</a></span>
   </div>
 
   <div class="h6-wrap">
@@ -102,12 +104,13 @@
       <p class="h6-sub h6-in" style="--d:.45s">More than a watch… it's a <em>statement.</em></p>
       <div class="h6-ctas h6-in" style="--d:.55s">
         <a href="#shop" class="h6-btn">Explore Collection <i class="fa-solid fa-arrow-right"></i></a>
-        <a href="#prices" class="h6-play"><span><i class="fa-solid fa-play"></i></span>View Prices</a>
+        <a href="#prices" class="h6-play"><span><i class="fa-solid fa-tags"></i></span>View Prices <i class="fa-solid fa-arrow-right h6-play-arrow"></i></a>
       </div>
       <ul class="h6-stats h6-in" style="--d:.65s">
-        <li><b data-to="37">0</b><span>Curated<br>pieces</span></li>
-        <li><b data-to="6">0</b><span>Watch<br>collections</span></li>
-        <li><b data-to="10" data-suffix="+">0</b><span>Trusted<br>brands</span></li>
+        <li><i class="fa-regular fa-clock"></i><b data-to="50">0</b><span>Curated pieces</span></li>
+        <li><i class="fa-solid fa-layer-group"></i><b data-to="6">0</b><span>Collections</span></li>
+        <li><i class="fa-solid fa-award"></i><b data-to="20" data-suffix="+">0</b><span>Trusted brands</span></li>
+        <li><i class="fa-regular fa-face-smile"></i><b data-to="10" data-suffix="K+">0</b><span>Happy clients</span></li>
       </ul>
     </div>
 
@@ -136,8 +139,8 @@
 <!-- ============ BRAND MARQUEE ============ -->
 <div class="marquee" data-theme="light" aria-hidden="true">
   <div class="marquee-inner" id="marquee">
-    <div class="mq-group"><span>Rolex</span><i>✦</i><span><em>Omega</em></span><i>✦</i><span>Hublot</span><i>✦</i><span><em>TAG Heuer</em></span><i>✦</i><span>Longines</span><i>✦</i><span><em>Tissot</em></span><i>✦</i><span>Seiko</span><i>✦</i><span><em>Citizen</em></span><i>✦</i><span>Apple</span><i>✦</i><span><em>Alberto Signature</em></span><i>✦</i></div>
-    <div class="mq-group"><span>Rolex</span><i>✦</i><span><em>Omega</em></span><i>✦</i><span>Hublot</span><i>✦</i><span><em>TAG Heuer</em></span><i>✦</i><span>Longines</span><i>✦</i><span><em>Tissot</em></span><i>✦</i><span>Seiko</span><i>✦</i><span><em>Citizen</em></span><i>✦</i><span>Apple</span><i>✦</i><span><em>Alberto Signature</em></span><i>✦</i></div>
+    <div class="mq-group"><span>Rolex</span><i>✦</i><span><em>Omega</em></span><i>✦</i><span>Hublot</span><i>✦</i><span><em>TAG Heuer</em></span><i>✦</i><span>Longines</span><i>✦</i><span><em>Tissot</em></span><i>✦</i><span>Seiko</span><i>✦</i><span><em>Citizen</em></span><i>✦</i><span>Apple</span><i>✦</i><span><em>Michael Kors</em></span><i>✦</i><span>Bulova</span><i>✦</i><span><em>Alberto Signature</em></span><i>✦</i></div>
+    <div class="mq-group"><span>Rolex</span><i>✦</i><span><em>Omega</em></span><i>✦</i><span>Hublot</span><i>✦</i><span><em>TAG Heuer</em></span><i>✦</i><span>Longines</span><i>✦</i><span><em>Tissot</em></span><i>✦</i><span>Seiko</span><i>✦</i><span><em>Citizen</em></span><i>✦</i><span>Apple</span><i>✦</i><span><em>Michael Kors</em></span><i>✦</i><span>Bulova</span><i>✦</i><span><em>Alberto Signature</em></span><i>✦</i></div>
   </div>
 </div>
 
@@ -152,9 +155,9 @@
     </div>
     <div class="hcol-track" id="hcolTrack">
       <a class="hpanel" href="#shop" data-cat="Luxury"><div class="hp-img"><img src="https://images.unsplash.com/photo-1594534475808-b18fc33b045e?auto=format&fit=crop&w=1100&q=80" alt="Luxury diver watch"></div><div class="hp-info"><span class="hp-num">01</span><h3>Luxury</h3><p><b data-count-cat="Luxury">0</b> pieces · Rolex, Omega, Hublot</p></div></a>
-      <a class="hpanel" href="#shop" data-cat="Classic"><div class="hp-img"><img src="https://images.unsplash.com/photo-1619134778706-7015533a6150?auto=format&fit=crop&w=1100&q=80" alt="Classic blue dial watch"></div><div class="hp-info"><span class="hp-num">02</span><h3>Classic</h3><p><b data-count-cat="Classic">0</b> pieces · Longines, Tissot, Bulova</p></div></a>
-      <a class="hpanel" href="#shop" data-cat="Sport"><div class="hp-img"><img src="https://images.unsplash.com/photo-1596516109370-29001ec8ec36?auto=format&fit=crop&w=1100&q=80" alt="Sport diver watch"></div><div class="hp-info"><span class="hp-num">03</span><h3>Sport</h3><p><b data-count-cat="Sport">0</b> pieces · Seiko, Citizen, TAG</p></div></a>
-      <a class="hpanel" href="#smart" data-cat="Smart"><div class="hp-img"><img src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=1100&q=80" alt="Smart watch"></div><div class="hp-info"><span class="hp-num">04</span><h3>Smart</h3><p><b data-count-cat="Smart">0</b> pieces · Apple, Samsung, Amazfit</p></div></a>
+      <a class="hpanel" href="#shop" data-cat="Classic"><div class="hp-img"><img src="https://images.unsplash.com/photo-1619134778706-7015533a6150?auto=format&fit=crop&w=1100&q=80" alt="Classic blue dial watch"></div><div class="hp-info"><span class="hp-num">02</span><h3>Classic</h3><p><b data-count-cat="Classic">0</b> pieces · Michael Kors, Longines, Bulova</p></div></a>
+      <a class="hpanel" href="#shop" data-cat="Sport"><div class="hp-img"><img src="https://images.unsplash.com/photo-1596516109370-29001ec8ec36?auto=format&fit=crop&w=1100&q=80" alt="Sport diver watch"></div><div class="hp-info"><span class="hp-num">03</span><h3>Sport</h3><p><b data-count-cat="Sport">0</b> pieces · Citizen Eco-Drive, Bulova, Seiko</p></div></a>
+      <a class="hpanel" href="#smart" data-cat="Smart"><div class="hp-img"><img src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=1100&q=80" alt="Smart watch"></div><div class="hp-info"><span class="hp-num">04</span><h3>Smart</h3><p><b data-count-cat="Smart">0</b> pieces · Apple, Garmin, Samsung</p></div></a>
       <a class="hpanel" href="#vintage" data-cat="Vintage"><div class="hp-img"><img src="https://images.unsplash.com/photo-1518131672697-613becd4fab5?auto=format&fit=crop&w=1100&q=80" alt="Vintage watch"></div><div class="hp-info"><span class="hp-num">05</span><h3>Vintage</h3><p><b data-count-cat="Vintage">0</b> pieces · Curated &amp; pre-owned</p></div></a>
       <a class="hpanel" href="#clocks" data-cat="Clocks"><div class="hp-img"><img src="https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?auto=format&fit=crop&w=1100&q=80" alt="Wall clock"></div><div class="hp-info"><span class="hp-num">06</span><h3>Clocks</h3><p><b data-count-cat="Clocks">0</b> pieces · Alberto Signature</p></div></a>
     </div>
@@ -206,10 +209,10 @@
 </section>
 
 <!-- ============ EDITORIAL ============ -->
-<section class="editorial ed3" data-theme="dark">
+<section class="editorial ed3" id="technology" data-theme="dark">
   <div class="wrap">
     <div class="ed3-head">
-      <div class="label light"><span>( 04 )</span> Craft</div>
+      <div class="label light"><span>( 04 )</span> Technology</div>
       <h2 class="h-display" data-reveal>Precision you can<br><em>feel on the wrist.</em></h2>
       <p>Automatic, quartz, solar or smart — we explain how every movement works, how to look after it and what it really costs. No pressure, no confusing jargon.</p>
     </div>
@@ -229,6 +232,14 @@
         <h3>Smart</h3>
         <p>Health, fitness and notifications — all in one glance.</p>
       </article>
+    </div>
+    <div class="tech-grid">
+      <div class="tech-item"><i class="fa-solid fa-gears"></i><h4>Mechanical movement</h4><p>A mainspring, gear train and balance wheel beating 4 Hz. Wound by hand or by a rotor that turns as you move. Service every 5–7 years.</p></div>
+      <div class="tech-item"><i class="fa-solid fa-bolt"></i><h4>Quartz crystal</h4><p>A battery sends current through a quartz crystal that vibrates 32,768 times a second — accurate to about ±15 seconds a month.</p></div>
+      <div class="tech-item"><i class="fa-solid fa-sun"></i><h4>Solar / Eco-Drive</h4><p>A light-sensitive cell under the dial charges a rechargeable cell. Any light works, and a full charge runs for months in the dark.</p></div>
+      <div class="tech-item"><i class="fa-solid fa-heart-pulse"></i><h4>Smart sensors</h4><p>Optical heart-rate, SpO₂, accelerometer and GPS feed health and fitness data to your phone over Bluetooth.</p></div>
+      <div class="tech-item"><i class="fa-solid fa-gem"></i><h4>Sapphire &amp; ceramic</h4><p>Sapphire crystal and ceramic bezels resist scratches far better than mineral glass or aluminium.</p></div>
+      <div class="tech-item"><i class="fa-solid fa-water"></i><h4>Water resistance</h4><p>30 m means splash-proof, 100 m is fine for swimming, and 200 m+ diver ratings are built for scuba.</p></div>
     </div>
   </div>
 </section>
@@ -286,10 +297,31 @@
   <div class="svc-float" id="svcFloat"><img src="" alt=""></div>
 </section>
 
+<!-- ============ SUPPORT ============ -->
+<section class="support" id="support" data-theme="light">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="label"><span>( 10 )</span> Customer care</div><h2 class="h-display" data-reveal>How can we <em>help?</em></h2></div><p class="sec-sub">Answers to the questions we hear most. Still stuck? Call, email or visit any store.</p></div>
+    <div class="support-grid">
+      <div class="support-cards">
+        <div class="sup-card"><i class="fa-solid fa-shield-halved"></i><h3>Warranty</h3><p>New watches carry the maker's international warranty (2–5 years). Alberto Signature pieces have a 1-year store warranty.</p></div>
+        <div class="sup-card"><i class="fa-solid fa-screwdriver-wrench"></i><h3>Book a service</h3><p>Drop off at any branch. We send a written quote before any work begins.</p><a href="#contact" class="sup-link">Request a booking <i class="fa-solid fa-arrow-right"></i></a></div>
+        <div class="sup-card"><i class="fa-solid fa-headset"></i><h3>Talk to us</h3><p>+92 21 3500 0000 · Mon – Sat, 11:00 – 21:00<br>support@albertowatches.example</p></div>
+      </div>
+      <div class="accordion faq" id="faq">
+        <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true">Are your watches genuine?</button></h3><div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faq"><div class="accordion-body">Yes. New watches come with the original box, papers and warranty card. Pre-owned and vintage pieces are checked and appraised by our watchmaker before sale.</div></div></div>
+        <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false">How long does a full service take?</button></h3><div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Battery changes are done while you wait. A full mechanical service usually takes 2–3 weeks, depending on parts.</div></div></div>
+        <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false">Can I return or exchange a watch?</button></h3><div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Unworn watches with all tags and packaging can be exchanged within 7 days with the receipt.</div></div></div>
+        <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false">Do you buy or appraise pre-owned watches?</button></h3><div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Yes. Bring the watch and any papers to a branch for a free condition and authenticity check. Written appraisals for insurance are also available.</div></div></div>
+        <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false">Why do prices change?</button></h3><div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Imported watches are priced from the rupee–dollar/franc exchange rate, so the final price is confirmed in store on the day of purchase.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ GALLERY ============ -->
 <section class="gallery" id="gallery" data-theme="light">
   <div class="wrap">
-    <div class="sec-head"><div><div class="label"><span>( 10 )</span> A closer look</div><h2 class="h-display" data-reveal>The <em>gallery</em></h2></div><p class="sec-sub">Details, dials and everyday style. Click any photo to open it.</p></div>
+    <div class="sec-head"><div><div class="label"><span>( 11 )</span> A closer look</div><h2 class="h-display" data-reveal>The <em>gallery</em></h2></div><p class="sec-sub">Details, dials and everyday style. Click any photo to open it.</p></div>
     <div class="gal-cols">
       <div class="gal-col" data-col-speed="-60">
         <figure class="g-item"><img loading="lazy" src="https://images.unsplash.com/photo-1620625515032-6ed0c1790c75?auto=format&fit=crop&w=900&q=80" alt="Two-tone Datejust"><figcaption>Two-tone</figcaption></figure>
@@ -315,11 +347,31 @@
       <div class="ai-2 img-reveal"><img src="https://images.unsplash.com/photo-1415604934674-561df9abf539?auto=format&fit=crop&w=700&q=80" alt="Alarm clock"></div>
     </div>
     <div class="about-copy">
-      <div class="label"><span>( 11 )</span> Our story</div>
+      <div class="label"><span>( 12 )</span> Our story</div>
       <h2 class="h-display" data-reveal>More than<br><em>keeping time.</em></h2>
       <p>Alberto Clocks &amp; Watches is a Karachi watch house for people who care about design, dependable timekeeping and honest advice. Our catalogue brings luxury, classic, sport, smart and vintage watches together with our own Alberto Signature clocks.</p>
       <p>Whether you are buying your first watch, choosing a wedding gift or servicing a family heirloom, we believe you deserve clear information and a calm, helpful experience.</p>
+      <ul class="about-contact">
+        <li><i class="fa-solid fa-location-dot"></i><span><small>Head office</small>Shop 12, Zamzama Boulevard, DHA Phase 5, Karachi 75500</span></li>
+        <li><i class="fa-solid fa-phone"></i><span><small>Phone</small><a href="tel:+922135000000">+92 21 3500 0000</a></span></li>
+        <li><i class="fa-regular fa-envelope"></i><span><small>Email</small><a href="mailto:hello@albertowatches.example">hello@albertowatches.example</a></span></li>
+      </ul>
       <div class="about-sign">— The Alberto team</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STORE LOCATOR ============ -->
+<section class="stores" id="stores" data-theme="light">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="label"><span>( 13 )</span> Store locator</div><h2 class="h-display" data-reveal>Find a <em>store.</em></h2></div><p class="sec-sub">Three showrooms with a watchmaker's bench in each. Pick a store to see it on the map, or let us find the nearest one to you.</p></div>
+    <div class="stores-grid">
+      <div class="store-side">
+        <button type="button" class="btn-line dark store-near" id="nearestStore"><span><i class="fa-solid fa-location-crosshairs"></i> Find my nearest store</span></button>
+        <p class="store-msg" id="storeMsg" role="status"></p>
+        <div class="store-list" id="storeList"></div>
+      </div>
+      <div class="store-map"><iframe id="storeMap" title="Store location map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src=""></iframe></div>
     </div>
   </div>
 </section>
@@ -327,7 +379,7 @@
 <!-- ============ CONTACT ============ -->
 <section class="contact" id="contact" data-theme="dark">
   <div class="wrap">
-    <div class="sec-head"><div><div class="label light"><span>( 12 )</span> Visit &amp; contact</div><h2 class="h-display" data-reveal>Let’s talk <em>time.</em></h2></div><p class="sec-sub">Ask about a watch, book a service or request an appraisal. We usually reply within one working day.</p></div>
+    <div class="sec-head"><div><div class="label light"><span>( 14 )</span> Visit &amp; contact</div><h2 class="h-display" data-reveal>Let’s talk <em>time.</em></h2></div><p class="sec-sub">Ask about a watch, book a service or request an appraisal. We usually reply within one working day.</p></div>
     <div class="contact-grid">
       <form id="contactForm" class="cform" novalidate>
         <div class="f-row">
@@ -340,9 +392,9 @@
         <p id="formMessage" class="form-message" role="status"></p>
       </form>
       <div class="cinfo">
-        <div class="ci-block"><span>Call</span><p>+92 300 000 0000</p></div>
-        <div class="ci-block"><span>Email</span><p>hello@albertowatches.example</p></div>
-        <div class="ci-block"><span>Visit</span><p>Karachi, Pakistan</p></div>
+        <div class="ci-block"><span>Call</span><p><a href="tel:+922135000000">+92 21 3500 0000</a></p></div>
+        <div class="ci-block"><span>Email</span><p><a href="mailto:hello@albertowatches.example">hello@albertowatches.example</a></p></div>
+        <div class="ci-block"><span>Visit</span><p>Shop 12, Zamzama Boulevard, DHA Phase 5, Karachi 75500</p></div>
         <div class="ci-block"><span>Hours</span><p>Mon – Sat · 11:00 – 21:00</p></div>
         <p class="ci-note">Demo contact details for the student project. Replace with verified information before submission.</p>
       </div>
@@ -355,19 +407,30 @@
 <footer class="footer" data-theme="dark">
   <div class="wrap">
     <div class="f-top">
-      <div class="f-col"><span>Shop</span><a href="#shop" data-filter="Luxury">Luxury</a><a href="#shop" data-filter="Classic">Classic</a><a href="#shop" data-filter="Sport">Sport</a><a href="#smart">Smart</a><a href="#vintage">Vintage</a><a href="#clocks">Clocks</a></div>
-      <div class="f-col"><span>House</span><a href="#about">Our story</a><a href="#services">Services</a><a href="#prices">Price guide</a><a href="#gallery">Gallery</a></div>
-      <div class="f-col"><span>Visit</span><p>Karachi, Pakistan</p><p>Mon – Sat · 11:00 – 21:00</p><p class="live-time">--:--:--</p></div>
+      <div class="f-col"><span>Quick links</span><a href="#gallery">Gallery</a><a href="#about">About us</a><a href="#contact">Contact us</a><a href="#sitemap">Site map</a><a href="#stores">Store locator</a><a href="#support">Support</a></div>
+      <div class="f-col"><span>Get in touch</span><p>Shop 12, Zamzama Boulevard,<br>DHA Phase 5, Karachi 75500</p><a href="tel:+922135000000">+92 21 3500 0000</a><a href="mailto:hello@albertowatches.example">hello@albertowatches.example</a></div>
+      <div class="f-col"><span>Opening hours</span><p>Mon – Sat · 11:00 – 21:00</p><p>Sunday · closed</p><p class="live-time">--:--:--</p></div>
       <div class="f-col f-news"><span>Newsletter</span><p>New arrivals and offers, once a month.</p><form id="newsForm" class="news-form"><input type="email" placeholder="Email address" required aria-label="Email for newsletter"><button aria-label="Subscribe"><i class="fa-solid fa-arrow-right"></i></button></form></div>
     </div>
+    <nav class="sitemap" id="sitemap" aria-label="Site map">
+      <h2>Site map</h2>
+      <div class="sm-grid">
+        <div><span>Home</span><a href="#home">Welcome</a><a href="#collections">Collections</a><a href="#featured">Piece of the month</a></div>
+        <div><span>Products</span><a href="#shop" data-filter="Luxury">Luxury</a><a href="#shop" data-filter="Classic">Classic</a><a href="#shop" data-filter="Sport">Sport</a><a href="#smart">Smart watches</a><a href="#vintage">Vintage</a><a href="#clocks">Clocks</a></div>
+        <div><span>Information</span><a href="#technology">Technology</a><a href="#prices">Price list</a><a href="#services">Services</a><a href="#gallery">Gallery</a></div>
+        <div><span>Help</span><a href="#support">Support &amp; FAQ</a><a href="#stores">Store locator</a><a href="#about">About us</a><a href="#contact">Contact us</a></div>
+      </div>
+    </nav>
     <div class="f-word" aria-hidden="true">ALBERTO</div>
     <div class="f-bottom"><span>© <span id="year"></span> Alberto Clocks &amp; Watches · Student eProject</span><a href="#home" class="back-top">Back to top ↑</a></div>
   </div>
-  <div class="ticker"><div class="ticker-track" id="tickerTrack">
-    <span class="ticker-clock">—</span><i>✦</i><span class="ticker-location">Karachi, Pakistan</span><i>✦</i><span>Visitors <b class="visit-count">—</b></span><i>✦</i><span>Every second has a story</span><i>✦</i>
-    <span class="ticker-clock">—</span><i>✦</i><span class="ticker-location">Karachi, Pakistan</span><i>✦</i><span>Visitors <b class="visit-count">—</b></span><i>✦</i><span>Every second has a story</span><i>✦</i>
-  </div></div>
 </footer>
+
+<!-- Fixed bottom ticker: live date, time and location (HTML5 Geolocation) -->
+<div class="ticker" role="marquee" aria-label="Current date, time and location"><div class="ticker-track" id="tickerTrack">
+  <span><i class="fa-regular fa-calendar"></i> <b class="ticker-date">—</b></span><i>✦</i><span><i class="fa-regular fa-clock"></i> <b class="ticker-time">—</b></span><i>✦</i><span><i class="fa-solid fa-location-dot"></i> <b class="ticker-location">Locating you…</b></span><i>✦</i><span>Visitors <b class="visit-count">—</b></span><i>✦</i><span>Every second has a story</span><i>✦</i>
+  <span><i class="fa-regular fa-calendar"></i> <b class="ticker-date">—</b></span><i>✦</i><span><i class="fa-regular fa-clock"></i> <b class="ticker-time">—</b></span><i>✦</i><span><i class="fa-solid fa-location-dot"></i> <b class="ticker-location">Locating you…</b></span><i>✦</i><span>Visitors <b class="visit-count">—</b></span><i>✦</i><span>Every second has a story</span><i>✦</i>
+</div></div>
 
 <!-- Lightbox -->
 <div class="lightbox" id="lightbox" aria-hidden="true"><button class="lb-close" aria-label="Close">×</button><img src="" alt=""><p></p></div>

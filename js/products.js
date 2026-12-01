@@ -9,7 +9,7 @@ const IMG = (id, w = 900) => `https://images.unsplash.com/photo-${id}?auto=forma
 
 const CATEGORIES = ["Luxury", "Classic", "Sport", "Smart", "Vintage", "Clocks"];
 
-const WATCHES = [
+let WATCHES = [
   {"id":1,"brand":"Rolex","name":"Submariner Date","ref":"126610LN","category":"Luxury","price":4450000,"tag":"ICON","featured":true,"movement":"Automatic · Calibre 3235","case":"Oystersteel · 41 mm","water":"300 m","dial":"Black","strap":"Oyster bracelet","image":IMG("1594534475808-b18fc33b045e"),"description":"The reference diver's watch. A unidirectional Cerachrom bezel, luminous Chromalight display and a bracelet built for daily wear."},
   {"id":2,"brand":"Rolex","name":"Datejust 41","ref":"126333","category":"Luxury","price":4800000,"tag":"TWO-TONE","movement":"Automatic · Calibre 3235","case":"Oystersteel & yellow gold · 41 mm","water":"100 m","dial":"Champagne","strap":"Jubilee bracelet","image":IMG("1620625515032-6ed0c1790c75"),"description":"Fluted gold bezel, Cyclops date lens and the five-link Jubilee bracelet — the classic dress-sport Rolex."},
   {"id":3,"brand":"Rolex","name":"Datejust 36 Everose","ref":"126231","category":"Luxury","price":4350000,"tag":"EVEROSE","movement":"Automatic · Calibre 3235","case":"Oystersteel & Everose gold · 36 mm","water":"100 m","dial":"Chocolate, diamond-set","strap":"Jubilee bracelet","image":IMG("1600003014755-ba31aa59c4b6"),"description":"Warm Everose gold paired with a chocolate dial and diamond hour markers for a quietly opulent look."},
@@ -46,5 +46,39 @@ const WATCHES = [
   {"id":34,"brand":"Alberto Signature","name":"Compact Alarm Clock","ref":"ALB-CK34","category":"Clocks","price":3500,"tag":"BEDSIDE","movement":"Silent quartz","case":"Metal · 9 cm","water":"—","dial":"White","strap":"Table stand","image":IMG("1495364141860-b0d03eccd065"),"description":"A small, quiet bedside alarm clock that fits in your palm."},
   {"id":35,"brand":"Alberto Signature","name":"Station Wall Clock","ref":"ALB-CK35","category":"Clocks","price":22000,"tag":"STATEMENT","movement":"Quartz","case":"Aluminium · 45 cm","water":"—","dial":"Railway-style","strap":"Wall mount","image":IMG("1508962914676-134849a727f0"),"description":"A large railway-station-style wall clock with a clear minute track."},
   {"id":36,"brand":"Alberto Signature","name":"Heritage Pocket Watch","ref":"ALB-CK36","category":"Vintage","price":18500,"tag":"GIFT","movement":"Mechanical hand-wind","case":"Brass · 47 mm","water":"—","dial":"White enamel-style","strap":"Chain","image":IMG("1509048191080-d2984bad6ae5"),"description":"A hand-wound pocket watch with chain — a timeless gift."},
-  {"id":37,"brand":"Alberto Signature","name":"Brass Sand Timer","ref":"ALB-CK37","category":"Clocks","price":7500,"tag":"DECOR","movement":"Sand · approx. 30 min","case":"Brass & glass · 20 cm","water":"—","dial":"—","strap":"Desk piece","image":IMG("1501139083538-0139583c060f"),"description":"A decorative hourglass for the desk or shelf."}
+  {"id":37,"brand":"Alberto Signature","name":"Brass Sand Timer","ref":"ALB-CK37","category":"Clocks","price":7500,"tag":"DECOR","movement":"Sand · approx. 30 min","case":"Brass & glass · 20 cm","water":"—","dial":"—","strap":"Desk piece","image":IMG("1501139083538-0139583c060f"),"description":"A decorative hourglass for the desk or shelf."},
+  {"id":38,"brand":"Rolex","name":"GMT-Master II \"Pepsi\"","ref":"126710BLRO","category":"Luxury","price":6300000,"tag":"TRAVELLER","movement":"Automatic · Calibre 3285","case":"Oystersteel · 40 mm","water":"100 m","dial":"Black","strap":"Jubilee bracelet","image":IMG("1639006570490-79c0c53f1080"),"description":"Two time zones at a glance, read against the famous red-and-blue Cerachrom bezel. Made for pilots, loved by travellers."},
+  {"id":39,"brand":"Rolex","name":"Cosmograph Daytona","ref":"126500LN","category":"Luxury","price":9500000,"tag":"CHRONOGRAPH","movement":"Automatic chronograph · Calibre 4131","case":"Oystersteel · 40 mm","water":"100 m","dial":"White with black counters","strap":"Oyster bracelet","image":IMG("1614164185128-e4ec99c436d7"),"description":"The racing chronograph from Rolex, with a black ceramic tachymeter bezel and a panda dial."},
+  {"id":40,"brand":"Michael Kors","name":"Bradshaw Chronograph","ref":"MK5605","category":"Classic","price":72000,"tag":"FASHION","movement":"Quartz chronograph","case":"Gold-tone steel · 43 mm","water":"100 m","dial":"Gold-tone","strap":"Gold-tone bracelet","image":IMG("1617127365659-c47fa864d8bc"),"description":"An oversized gold-tone chronograph with a bold bracelet — Michael Kors' signature evening look."},
+  {"id":41,"brand":"Michael Kors","name":"Lexington Chronograph","ref":"MK8281","category":"Classic","price":68000,"tag":"BESTSELLER","movement":"Quartz chronograph","case":"Gold-tone steel · 44 mm","water":"100 m","dial":"Gold-tone sunray","strap":"Gold-tone bracelet","image":IMG("1557531365-e8b22d93dbd0"),"description":"A clean three-counter chronograph with a sunray dial, made for the office and the weekend alike."},
+  {"id":42,"brand":"Michael Kors","name":"Runway","ref":"MK3178","category":"Classic","price":58000,"tag":"FOR HER","movement":"Quartz","case":"Gold-tone steel · 38 mm","water":"50 m","dial":"Gold-tone","strap":"Gold-tone bracelet","image":IMG("1604242692760-2f7b0c26856d"),"description":"A slim, all-gold everyday watch with stick markers — an easy gift and a Michael Kors favourite."},
+  {"id":43,"brand":"Bulova","name":"Lunar Pilot Chronograph","ref":"96B251","category":"Sport","price":195000,"tag":"SPACE HERITAGE","movement":"High-performance quartz · 262 kHz","case":"Stainless steel · 45 mm","water":"50 m","dial":"Black","strap":"Leather & NATO straps","image":IMG("1509941943102-10c232535736"),"description":"A tribute to the Bulova chronograph worn on the Apollo 15 Moon mission, accurate to a tenth of a second."},
+  {"id":44,"brand":"Citizen","name":"Promaster Nighthawk","ref":"BJ7000-52E","category":"Sport","price":98000,"tag":"PILOT","movement":"Eco-Drive solar","case":"Stainless steel · 42 mm","water":"200 m","dial":"Black with slide rule","strap":"Steel bracelet","image":IMG("1533139502658-0198f920d8e8"),"description":"A light-powered pilot's watch with a slide-rule bezel and a second time zone hand."},
+  {"id":45,"brand":"Apple","name":"Watch Ultra 2","ref":"49 mm GPS + Cellular","category":"Smart","price":260000,"tag":"ADVENTURE","movement":"watchOS · S9 chip","case":"Titanium · 49 mm","water":"100 m","dial":"Always-on Retina OLED, 3000 nits","strap":"Alpine loop","image":IMG("1508685096489-7aacd43bd3b1"),"description":"Apple's toughest watch: titanium case, precision dual-frequency GPS, dive computer and up to 36 hours of battery."},
+  {"id":46,"brand":"Garmin","name":"Forerunner 265","ref":"46 mm","category":"Smart","price":145000,"tag":"RUNNING","movement":"Garmin OS · multi-band GPS","case":"Fibre-reinforced polymer · 46 mm","water":"5 ATM","dial":"AMOLED","strap":"Silicone","image":IMG("1544117519-31a4b719223d"),"description":"A running watch with training readiness, race predictions and about two weeks of battery life."},
+  {"id":47,"brand":"Vintage Edit","name":"1970s Automatic Day-Date","ref":"ALB-VT47","category":"Vintage","price":48000,"tag":"PRE-OWNED","movement":"Automatic","case":"Steel · 37 mm","water":"Not rated","dial":"Blue sunburst","strap":"Steel bracelet","image":IMG("1585123334904-845d60e97b29"),"description":"A serviced 1970s automatic with day and date windows — honest wear, full of character."},
+  {"id":48,"brand":"Vintage Edit","name":"1960s Gold-Filled Dress Watch","ref":"ALB-VT48","category":"Vintage","price":65000,"tag":"COLLECTOR","movement":"Manual-wind","case":"Gold-filled · 34 mm","water":"Not rated","dial":"Champagne","strap":"Black leather","image":IMG("1518131672697-613becd4fab5"),"description":"A slim 1960s dress watch in a gold-filled case. Checked, regulated and ready to wear."},
+  {"id":49,"brand":"Alberto Signature","name":"Pendulum Wall Clock","ref":"ALB-CK49","category":"Clocks","price":28500,"tag":"HOUSE BRAND","movement":"Quartz with swinging pendulum","case":"Walnut-finish wood · 60 cm","water":"—","dial":"Ivory with Roman numerals","strap":"Wall mount","image":IMG("1508962914676-134849a727f0"),"description":"A classic wooden pendulum clock with an hourly chime that can be switched off at night."},
+  {"id":50,"brand":"Tissot","name":"PRX Powermatic 80","ref":"T137.407.11.041.00","category":"Classic","price":235000,"tag":"70s ICON","movement":"Automatic · Powermatic 80","case":"Stainless steel · 40 mm","water":"100 m","dial":"Blue sunray","strap":"Integrated steel bracelet","image":IMG("1619134778706-7015533a6150"),"description":"A 1970s-inspired steel sports watch with an integrated bracelet and an 80-hour power reserve."}
 ];
+
+/* ---------------------------------------------------------
+   DATA STORE: data/watches.json
+   When the site runs from a web server (VS Code Live Server or
+   hosting), the catalogue is loaded from the JSON file. Browsers
+   block file reads when index.html is opened by double-click
+   (file://), so the copy above is used as a fallback.
+   After editing the JSON, keep this copy in sync.
+   --------------------------------------------------------- */
+(function () {
+  if (location.protocol === "file:") return;
+  try {
+    var xhr = new XMLHttpRequest();
+    xhr.open("GET", "data/watches.json", false); // synchronous so the shop renders with JSON data
+    xhr.send();
+    if (xhr.status === 200) {
+      var data = JSON.parse(xhr.responseText);
+      if (Array.isArray(data) && data.length) WATCHES = data;
+    }
+  } catch (e) { /* keep the built-in copy */ }
+})();

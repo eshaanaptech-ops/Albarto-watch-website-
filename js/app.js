@@ -190,7 +190,7 @@ $(function () {
     .on("click", ".remove-btn", function () { cart = cart.filter(x => x.id !== +$(this).data("id")); persist(); renderCart(); });
   $("#wishItems").on("click", ".remove-wish", function () { toggleWish(+$(this).data("id")); });
   $("#cartOpen").on("click", () => { renderCart(); cartDrawer.show(); });
-  $("#wishlistOpen").on("click", () => { renderWishlist(); wishDrawer.show(); });
+  $("#wishlistOpen, #menuWish").on("click", () => { setMenu(false); renderWishlist(); wishDrawer.show(); });
   $("#checkoutBtn").on("click", () => toast(cart.length ? "Demo checkout — no payment is collected in this student project." : "Add a piece to your cart first."));
 
   $("#categoryFilters").on("click", ".filter", function () { setCategory($(this).data("category")); });
@@ -199,7 +199,7 @@ $(function () {
   $("#priceTabs").on("click", "button", function () { priceCat = $(this).data("cat"); renderPriceTabs(); renderPrices(); });
 
   // collection panels & footer links jump straight into a filtered shop
-  $(document).on("click", ".hpanel[href='#shop'], .f-col a[data-filter]", function () {
+  $(document).on("click", ".hpanel[href='#shop'], a[data-filter]", function () {
     const cat = $(this).data("cat") || $(this).data("filter"); query = ""; $("#searchInput").val(""); setCategory(cat);
   });
 
@@ -261,18 +261,69 @@ $(function () {
   function clock() {
     const d = new Date();
     $(".live-time").text(d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }));
-    $(".ticker-clock").text(d.toLocaleDateString(undefined, { weekday: "short", day: "2-digit", month: "short", year: "numeric" }) + " · " + d.toLocaleTimeString());
+    $(".ticker-date").text(d.toLocaleDateString(undefined, { weekday: "long", day: "2-digit", month: "long", year: "numeric" }));
+    $(".ticker-time").text(d.toLocaleTimeString());
   }
   clock(); setInterval(clock, 1000);
-  const visits = (+load("albertoVisits", 1283)) + 1; save("albertoVisits", visits);
+
+  // Visitor counter: counts once per browser session, stored in localStorage
+  let visits = +load("albertoVisits", 1283);
+  try { if (!sessionStorage.getItem("albertoCounted")) { visits++; save("albertoVisits", visits); sessionStorage.setItem("albertoCounted", "1"); } } catch (e) {}
   $(".visit-count").text(visits.toLocaleString("en-US"));
-  setTimeout(() => {
-    if (!navigator.geolocation) return;
-    navigator.geolocation.getCurrentPosition(
-      p => $(".ticker-location").text(`Your location ${p.coords.latitude.toFixed(2)}, ${p.coords.longitude.toFixed(2)}`),
-      () => {}, { timeout: 5000 });
-  }, 4000);
+
+  // HTML5 Geolocation → coordinates, then a city name if the lookup service answers
+  let userPos = null;
+  function locate(onDone) {
+    if (!navigator.geolocation) { $(".ticker-location").text("Location not supported by this browser"); return onDone && onDone(null); }
+    navigator.geolocation.getCurrentPosition(p => {
+      userPos = { lat: p.coords.latitude, lng: p.coords.longitude };
+      $(".ticker-location").text(`${userPos.lat.toFixed(4)}°, ${userPos.lng.toFixed(4)}°`);
+      $.getJSON("https://api.bigdatacloud.net/data/reverse-geocode-client", { latitude: userPos.lat, longitude: userPos.lng, localityLanguage: "en" })
+        .done(r => { const place = [r.city || r.locality, r.countryName].filter(Boolean).join(", "); if (place) $(".ticker-location").text(`${place} (${userPos.lat.toFixed(2)}°, ${userPos.lng.toFixed(2)}°)`); });
+      onDone && onDone(userPos);
+    }, err => {
+      $(".ticker-location").text(err.code === 1 ? "Location permission denied — showing store: Karachi, Pakistan" : "Location unavailable — Karachi, Pakistan");
+      onDone && onDone(null);
+    }, { timeout: 10000, maximumAge: 600000 });
+  }
+  setTimeout(() => locate(), 3000);
   $("#year").text(new Date().getFullYear());
+
+  /* ---------- Store locator ---------- */
+  const STORES = [
+    { name: "Karachi Flagship", area: "DHA Phase 5", address: "Shop 12, Zamzama Boulevard, DHA Phase 5, Karachi 75500", phone: "+92 21 3500 0000", hours: "Mon – Sat · 11:00 – 21:00", lat: 24.8138, lng: 67.0369, tags: ["Showroom", "Repairs", "Appraisal"] },
+    { name: "Lahore Gallery", area: "Gulberg III", address: "Plot 45, MM Alam Road, Gulberg III, Lahore 54660", phone: "+92 42 3500 0000", hours: "Mon – Sat · 12:00 – 22:00", lat: 31.5120, lng: 74.3512, tags: ["Showroom", "Repairs"] },
+    { name: "Islamabad Studio", area: "F-7 Markaz", address: "Block 8, Jinnah Super Market, F-7 Markaz, Islamabad 44000", phone: "+92 51 3500 0000", hours: "Mon – Sat · 11:00 – 20:00", lat: 33.7208, lng: 73.0560, tags: ["Showroom", "Smart watch bar"] }
+  ];
+  let storeIdx = 0, storeDist = null;
+  function renderStores(dist) {
+    $("#storeList").html(STORES.map((s, i) => `<div class="store-card${i === storeIdx ? " active" : ""}" data-i="${i}" role="button" tabindex="0">
+      <span class="sc-top"><b>${s.name}</b><small>${dist ? dist[i].toFixed(0) + " km away" : s.area}</small></span>
+      <span class="sc-addr"><i class="fa-solid fa-location-dot"></i> ${s.address}</span>
+      <span class="sc-addr"><i class="fa-solid fa-phone"></i> ${s.phone} &nbsp;·&nbsp; ${s.hours}</span>
+      <span class="sc-tags">${s.tags.map(t => `<em>${t}</em>`).join("")}</span>
+      <a class="sc-dir" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}">Directions <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+    </div>`).join(""));
+    const s = STORES[storeIdx];
+    $("#storeMap").attr("src", `https://maps.google.com/maps?q=${s.lat},${s.lng}&z=15&output=embed`);
+  }
+  function km(a, b) { // haversine distance
+    const R = 6371, r = x => x * Math.PI / 180, dLat = r(b.lat - a.lat), dLng = r(b.lng - a.lng);
+    return 2 * R * Math.asin(Math.sqrt(Math.sin(dLat / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(dLng / 2) ** 2));
+  }
+  $("#storeList").on("keydown", ".store-card", function (e) { if (e.target !== this) return; if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $(this).trigger("click"); } });
+  $("#storeList").on("click", ".store-card", function (e) { if ($(e.target).closest(".sc-dir").length) return; storeIdx = +$(this).data("i"); renderStores(storeDist); });
+  $("#nearestStore").on("click", () => {
+    $("#storeMsg").text("Finding your location…");
+    const done = pos => {
+      if (!pos) return $("#storeMsg").text("We couldn't get your location. Please allow location access, or pick a store below.");
+      const dist = storeDist = STORES.map(s => km(pos, s));
+      storeIdx = dist.indexOf(Math.min(...dist)); renderStores(dist);
+      $("#storeMsg").text(`Nearest store: ${STORES[storeIdx].name}, about ${dist[storeIdx].toFixed(0)} km from you.`);
+    };
+    userPos ? done(userPos) : locate(done);
+  });
+  renderStores();
 
   /* ---------- Initial render ---------- */
   renderFeatured();
