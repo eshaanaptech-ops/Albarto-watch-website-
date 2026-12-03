@@ -321,16 +321,28 @@ $(function () {
   // HTML5 Geolocation → coordinates, then a city name if the lookup service answers
   let userPos = null;
   function locate(onDone) {
-    if (!navigator.geolocation) { $(".ticker-location").text("Location not supported by this browser"); return onDone && onDone(null); }
+    if (!navigator.geolocation) { $(".ticker-location").text("Karachi, Pakistan (location not supported)"); return onDone && onDone(null); }
+    let answered = false;
+    const finish = pos => { if (answered) return; answered = true; clearTimeout(guard); onDone && onDone(pos); };
+    // The browser's timeout only starts after permission is given, so an ignored
+    // permission prompt would leave "Locating you…" forever. Fall back after 12 s.
+    const guard = setTimeout(() => {
+      if (!userPos) $(".ticker-location").text("Karachi, Pakistan (allow location access to see yours)");
+      finish(null);
+    }, 12000);
     navigator.geolocation.getCurrentPosition(p => {
       userPos = { lat: p.coords.latitude, lng: p.coords.longitude };
       $(".ticker-location").text(`${userPos.lat.toFixed(4)}°, ${userPos.lng.toFixed(4)}°`);
-      $.getJSON("https://api.bigdatacloud.net/data/reverse-geocode-client", { latitude: userPos.lat, longitude: userPos.lng, localityLanguage: "en" })
-        .done(r => { const place = [r.city || r.locality, r.countryName].filter(Boolean).join(", "); if (place) $(".ticker-location").text(`${place} (${userPos.lat.toFixed(2)}°, ${userPos.lng.toFixed(2)}°)`); });
-      onDone && onDone(userPos);
+      if (navigator.onLine) {
+        $.getJSON("https://api.bigdatacloud.net/data/reverse-geocode-client", { latitude: userPos.lat, longitude: userPos.lng, localityLanguage: "en" })
+          .done(r => { const place = [r.city || r.locality, r.countryName].filter(Boolean).join(", "); if (place) $(".ticker-location").text(`${place} (${userPos.lat.toFixed(2)}°, ${userPos.lng.toFixed(2)}°)`); });
+      }
+      if (answered) { answered = false; } // a late answer still updates the store list
+      finish(userPos);
     }, err => {
-      $(".ticker-location").text(err.code === 1 ? "Location permission denied — showing store: Karachi, Pakistan" : "Location unavailable — Karachi, Pakistan");
-      onDone && onDone(null);
+      $(".ticker-location").text(err.code === 1 ? "Karachi, Pakistan (location permission denied)"
+        : navigator.onLine ? "Karachi, Pakistan (location unavailable)" : "Karachi, Pakistan (offline — location unavailable)");
+      finish(null);
     }, { timeout: 10000, maximumAge: 600000 });
   }
   setTimeout(() => locate(), 3000);
@@ -351,9 +363,23 @@ $(function () {
       <span class="sc-tags">${s.tags.map(t => `<em>${t}</em>`).join("")}</span>
       <a class="sc-dir" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}">Directions <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
     </div>`).join(""));
-    const s = STORES[storeIdx];
-    $("#storeMap").attr("src", `https://maps.google.com/maps?q=${s.lat},${s.lng}&z=15&output=embed`);
+    showMap();
   }
+  // Google Maps needs internet: when offline, show the store's details instead of an empty frame.
+  function showMap() {
+    const s = STORES[storeIdx];
+    $(".map-offline").remove();
+    if (navigator.onLine) {
+      $("#storeMap").show().attr("src", `https://maps.google.com/maps?q=${s.lat},${s.lng}&z=15&output=embed`);
+    } else {
+      $("#storeMap").hide();
+      $(".store-map").append(`<div class="map-offline"><i class="fa-solid fa-map-location-dot"></i>
+        <b>${s.name}</b><span>${s.address}</span><span>${s.phone} · ${s.hours}</span>
+        <small>The map needs an internet connection. It will load automatically when you are back online.</small></div>`);
+    }
+  }
+  window.addEventListener("online", showMap);
+  window.addEventListener("offline", showMap);
   function km(a, b) { // haversine distance
     const R = 6371, r = x => x * Math.PI / 180, dLat = r(b.lat - a.lat), dLng = r(b.lng - a.lng);
     return 2 * R * Math.asin(Math.sqrt(Math.sin(dLat / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(dLng / 2) ** 2));

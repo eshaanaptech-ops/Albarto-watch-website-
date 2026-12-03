@@ -16,8 +16,8 @@ HOW TO RUN
 1. Extract the ZIP file.
 2. Open the extracted folder in VS Code.
 3. Open index.html with Live Server, or double-click index.html.
-4. Internet access is needed for Bootstrap, jQuery, GSAP, Lenis, Font Awesome, Google Fonts and the watch photographs.
-   If GSAP/Lenis cannot load, the site still works — it simply shows without animations.
+4. No internet is needed: all photos, libraries, icons and fonts are stored inside the project
+   (images/ and vendor/ folders). Only the Google Map and the city-name lookup need internet.
 
 DESIGN DIRECTION
 An editorial "watch house" look: ivory, ink-black and brass, with Cormorant Garamond for display type and
@@ -85,6 +85,8 @@ data/watches.json      DATA STORE: product catalogue (50 items, prices in PKR) l
 js/products.js         Same catalogue as a fallback for double-click (file://) and the JSON loader
 js/app.js              Shop logic: rendering, filters, search, price guide, modal, cart, wishlist, forms, ticker
 js/motion.js           Animations, smooth scroll, header behaviour, cursor, lightbox
+images/                Watch and lifestyle photographs (stored locally)
+vendor/                Bootstrap, jQuery, GSAP, Lenis, Font Awesome and Google Fonts (offline copies)
 docs/PROJECT-REPORT.md Project overview and limitations
 docs/TEST-CASES.md     Manual test checklist
 docs/FLOWCHART.md      Application flow
